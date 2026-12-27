@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rythem</title>
+<meta name="theme-color" content="#806b70">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgcng9JzExMCcgZmlsbD0nI2ZmZjdiZCcvPjxyZWN0IHg9JzkwJyB5PScxNTAnIHdpZHRoPSczMzInIGhlaWdodD0nMjUwJyByeD0nMjYnIGZpbGw9JyM4MDZiNzAnIG9wYWNpdHk9Jy4xNCcvPjx0ZXh0IHg9JzI1NicgeT0nMzYwJyBmb250LWZhbWlseT0nQXJpYWwsIHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAwJyBmb250LXdlaWdodD0nNzAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjODA2YjcwJz5SPC90ZXh0Pjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgcng9JzExMCcgZmlsbD0nI2ZmZjdiZCcvPjxyZWN0IHg9JzkwJyB5PScxNTAnIHdpZHRoPSczMzInIGhlaWdodD0nMjUwJyByeD0nMjYnIGZpbGw9JyM4MDZiNzAnIG9wYWNpdHk9Jy4xNCcvPjx0ZXh0IHg9JzI1NicgeT0nMzYwJyBmb250LWZhbWlseT0nQXJpYWwsIHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAwJyBmb250LXdlaWdodD0nNzAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjODA2YjcwJz5SPC90ZXh0Pjwvc3ZnPg==">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiUnl0aGVtIiwic2hvcnRfbmFtZSI6IlJ5dGhlbSIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsImJhY2tncm91bmRfY29sb3IiOiIjZmJmN2YxIiwidGhlbWVfY29sb3IiOiIjODA2YjcwIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIWnBaWGRDYjNnOUp6QWdNQ0ExTVRJZ05URXlKejQ4Y21WamRDQjNhV1IwYUQwbk5URXlKeUJvWldsbmFIUTlKelV4TWljZ2NuZzlKekV4TUNjZ1ptbHNiRDBuSTJabVpqZGlaQ2N2UGp4eVpXTjBJSGc5Snprd0p5QjVQU2N4TlRBbklIZHBaSFJvUFNjek16SW5JR2hsYVdkb2REMG5NalV3SnlCeWVEMG5NalluSUdacGJHdzlKeU00TURaaU56QW5JRzl3WVdOcGRIazlKeTR4TkNjdlBqeDBaWGgwSUhnOUp6STFOaWNnZVQwbk16WXdKeUJtYjI1MExXWmhiV2xzZVQwblFYSnBZV3dzSUhOaGJuTXRjMlZ5YVdZbklHWnZiblF0YzJsNlpUMG5NekF3SnlCbWIyNTBMWGRsYVdkb2REMG5OekF3SnlCMFpYaDBMV0Z1WTJodmNqMG5iV2xrWkd4bEp5Qm1hV3hzUFNjak9EQTJZamN3Sno1U1BDOTBaWGgwUGp3dmMzWm5QZz09Iiwic2l6ZXMiOiJhbnkiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
+
+
+
+
+<style>
+
+/* Founding Member Lifetime Pass Gate */
+.founder-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffdf9;border:1px solid #e5d8cf;border-radius:14px;padding:11px 15px;margin:0 auto 14px;font-size:13px;box-shadow:var(--shadow)}
+.founder-bar.unlocked{background:#edf6ef;border-color:#b7d4be}
+.founder-badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#5a495c}
+.founder-bar.unlocked .founder-badge{color:#2f5c3d}
+.founder-modal-backdrop{position:fixed;inset:0;z-index:7000;background:rgba(42,35,34,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.founder-modal{background:#fffdf9;border-radius:20px;max-width:440px;width:100%;padding:24px;box-shadow:0 16px 40px rgba(42,35,34,.22);border:1px solid #e8dfd8}
+.founder-modal h3{margin:0 0 8px;font-size:21px;color:#403b3a}
+.founder-modal p{margin:0 0 12px;font-size:14px;color:#625a57;line-height:1.55}
+.founder-perks{margin:0 0 14px;padding-left:18px;font-size:13.5px;color:#403b3a;line-height:1.6}
+.founder-code-row{display:flex;gap:8px;margin-top:12px}
+.founder-code-row input{flex:1;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.founder-msg{font-size:13px;margin-top:8px;min-height:18px}
+.founder-locked-card{background:#f9f5fb;border:1px dashed #c8b6d6;border-radius:14px;padding:18px;text-align:center;margin-top:12px}
+.founder-locked-card p{margin:0 0 10px;font-size:14px;color:#5c5163}
+
+
+
+/* =========================================================
+   EXISTING RYTHEM APP BASE STYLES & VARIABLES
+   ========================================================= */
+
+:root {
+  --ink:#403b3a; --muted:#817875; --cream:#fbf7f1; --paper:#fffdf9;
+  --rose:#ead8d2; --sage:#dce5d9; --lavender:#e8e0ed; --gold:#eee2c7;
+  --shadow:0 5px 18px rgba(70,55,48,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;margin:2px;background:#806b70;color:#fff}
+button:hover{opacity:.88}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ded5d0;border-radius:9px;background:#fff;color:var(--ink)}
+.rythem-header{text-align:center;padding:24px 18px 15px}
+.rythem-logo{font-size:32px;font-weight:700;letter-spacing:1px;color:#806b70;margin:0}
+.rythem-tagline{color:var(--muted);margin:4px 0 0;font-size:14px}
+.app-container{max-width:850px;margin:auto;padding:0 16px 100px}
+.whisper-card,.spark-card,.weekly-focus-card,.content-card{background:var(--paper);border-radius:17px;padding:17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.whisper-card{background:var(--lavender)}
+.whisper-label,.spark-label,.section-label{font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.whisper-message{font-size:17px;font-style:italic;margin:8px 0 0}
+.spark-card{background:var(--gold)}
+.spark-card h2,.weekly-focus-card h2{margin:5px 0;font-size:19px}
+.spark-input-row{display:flex;gap:8px;margin-top:12px}
+.spark-input-row input{flex:1;min-width:0}
+.weekly-focus-card{background:var(--sage)}
+.weekly-focus-card details summary{cursor:pointer;font-weight:bold}
+.weekly-focus-card input{margin-top:9px}
+.micro-step-heading{margin:22px 0 12px}
+.micro-step-heading h2{margin:0;font-size:21px}
+.micro-step-heading p,.view-intro,.secondary-note{color:var(--muted);font-size:14px}
+.micro-step-heading p{margin:3px 0}
+.micro-step-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.micro-step-panel{background:var(--paper);border-radius:16px;padding:15px;box-shadow:var(--shadow);min-width:0}
+.micro-step-panel.work{border-top:4px solid #b8a1c9}
+.micro-step-panel.life{border-top:4px solid #a8bda5}
+.micro-step-panel h3{margin:0 0 10px}
+.micro-step-panel input{margin-bottom:8px}
+.main-navigation{position:fixed;bottom:0;left:0;right:0;z-index:1000;display:flex;gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,253,249,.97);border-top:1px solid #e9e0da;backdrop-filter:blur(12px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}.main-navigation button{flex:0 0 76px;min-width:76px}
+.main-navigation button{background:transparent;color:var(--muted);padding:8px 3px;font-size:12px;border-radius:9px;margin:0}
+.main-navigation button.active{background:var(--rose);color:var(--ink);font-weight:bold}
+.nav-symbol{display:block;font-size:19px;margin-bottom:2px}
+/* Post-it: a quiet, tactile paper pad with five fixed-colour pages */
+.postit-home-card{position:relative;border-radius:4px 4px 13px 13px;padding:16px 17px 18px;margin:4px 2px 19px;box-shadow:0 7px 18px rgba(70,55,48,.13),0 1px 2px rgba(70,55,48,.08);border:1px solid rgba(70,55,48,.09);transform:rotate(-.35deg);}
+.postit-home-card:before{content:"";position:absolute;top:-7px;left:calc(50% - 34px);width:68px;height:15px;background:rgba(255,255,255,.48);transform:rotate(-2deg);box-shadow:0 1px 2px #0000000c}
+.postit-home-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#625a50}
+.postit-home-head button{background:rgba(255,255,255,.62)!important;color:#4a443d!important;border:1px solid #51483f18;font-size:12px}
+.postit-home-scroll{max-height:155px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:11px;padding:1px 5px 3px 0;scrollbar-width:thin;overscroll-behavior:contain}
+.postit-home-scroll a,.postit-content a{color:#315c9b;text-decoration:underline;text-underline-offset:2px}
+.postit-pad{position:relative;background:#fffdf8;border-radius:5px 13px 13px 13px;padding:0 17px 18px;box-shadow:0 10px 25px rgba(70,55,48,.10);border:1px solid #e8dfd2;overflow:hidden}
+.postit-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:4px;margin:0 -17px 0;padding:0 12px;border-bottom:1px solid rgba(64,59,58,.13);width:calc(100% + 34px);min-height:46px;visibility:visible!important;}
+.postit-tabs button{display:block!important;visibility:visible!important;width:100%;min-width:0;min-height:42px;margin:0;padding:11px 4px 10px;color:#443e39;border:1px solid rgba(0,0,0,.07);border-bottom:0;border-radius:8px 8px 0 0;font-weight:700;font-size:15px;box-shadow:inset 0 1px 0 #ffffff65;transition:transform .15s,filter .15s}
+.postit-tabs button.active{position:relative;z-index:1;transform:translateY(-3px);min-height:50px;padding-top:14px;border:1px solid rgba(0,0,0,.16);border-bottom:0;box-shadow:0 -4px 10px rgba(70,55,48,.16),inset 0 1px 0 #ffffff80;outline:0}
+.postit-page-label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 2px 3px;color:#625a50;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.postit-content{display:block;width:100%;min-height:390px;resize:vertical;line-height:1.55;background:transparent!important;border:0!important;border-radius:0!important;padding:12px 2px 8px!important;font-size:17px;color:#403b3a;outline:none;box-shadow:none!important;}
+.postit-content::placeholder{color:#766e64;opacity:.68}
+.postit-links-bar{display:none;flex-wrap:wrap;gap:6px;padding:8px 2px 4px;border-top:1px dashed rgba(64,59,58,.18)}
+.postit-links-bar a{font-size:13px;color:#315c9b;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.postit-save-status{font-size:11px;color:#766e64;text-align:right;padding:0 2px 2px}
+.postit-note-empty{color:#6b625d;font-style:italic}
+.view-section{display:none}.view-section.active{display:block}
+.view-title{font-size:23px;margin:12px 0 5px}
+.task-form{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.color-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.color-sample{width:29px;height:29px;border-radius:50%;cursor:pointer;border:2px solid #fff}
+.weekdays{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.weekdays label{display:flex;align-items:center;gap:3px;font-size:13px}
+.weekdays input{width:auto}
+.task-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.task-item{padding:13px;border-radius:10px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.task-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.task-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.task-buttons button{padding:7px 9px;font-size:12px;margin:0}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:15px}
+.day-column{background:#fff;border-radius:8px;padding:6px;min-height:120px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.day-header{font-weight:bold;text-align:center;font-size:12px}
+.calendar-task{padding:4px;border-radius:5px;font-size:10px;color:#fff;cursor:pointer;user-select:none;position:relative}
+.planner-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.planner-form .wide{grid-column:1/-1}
+.planner-task{display:flex;align-items:flex-start;gap:8px;padding:8px;border-radius:8px;margin:5px 0;font-size:12px;color:#403b3a;background:#fff}
+.planner-task.priority{background:#fff;border:2px solid #9566c5;border-left-width:7px}.planner-task.priority[data-priority="asap"]{border-color:#9566c5;background:#f4edfb}.planner-task.priority[data-priority="when"]{border-color:#57966c;background:#edf6ef}.planner-task.priority[data-priority="later"]{border-color:#5989c6;background:#edf3fb}.planner-task.personal{box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}.planner-task.work{font-weight:600}
+.planner-task.wishlist{background:#fff7e9;border:2px solid #d2a45d;border-left-width:7px}
+.planner-task.done{text-decoration:line-through;opacity:.6}
+.planner-task button{padding:3px 6px;font-size:10px;margin-left:auto;flex-shrink:0}
+.calendar-planner{margin-top:18px}
+.focus-calendar{background:#e8e0ed;border-radius:13px;padding:12px;margin:10px 0 16px}
+.focus-calendar ul{margin:7px 0 0;padding-left:20px}
+.calendar-section-title{font-size:14px;font-weight:bold;margin:10px 0 6px}
+.calendar-priority{background:#f7f4fa;border:1px solid #e6dced;border-radius:8px;padding:6px;min-height:34px}
+.calendar-wishlist{background:#fff7e9;border:1px solid #ead5ae;border-radius:8px;padding:6px;min-height:34px}
+.calendar-day-tasks{display:flex;flex-direction:column;gap:4px}
+.calendar-planner .calendar-task{font-size:11px;color:#fff;padding:3px 2px;border-radius:5px;white-space:normal}
+.calendar-task.done{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.58;filter:grayscale(.22)}
+.planner-group{margin:14px 0 18px}.planner-group-title{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px}.planner-group-title::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--group-accent,#806b70)}.planner-group-list{display:flex;flex-direction:column;gap:8px}.planner-task{border-radius:10px;transition:opacity .15s ease}.planner-task .task-info strong{line-height:1.35}.planner-task.done strong{text-decoration:line-through;text-decoration-thickness:1.5px}
+@media(max-width:600px){.planner-form{grid-template-columns:1fr}.planner-form .wide{grid-column:auto}.trend-grid{grid-template-columns:1fr}}
+.dragging{opacity:.5}.shake{animation:shake .5s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+#reflection{margin-top:15px;background:#fff;padding:15px;border-radius:12px;box-shadow:var(--shadow)}
+.build-glow{animation:glow 1.2s ease-in-out infinite alternate}
+.build-pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes glow{from{box-shadow:0 0 4px rgba(255,255,255,.2)}to{box-shadow:0 0 18px rgba(255,255,255,.9)}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 6px rgba(255,255,255,.2)}50%{transform:scale(1.03);box-shadow:0 0 20px rgba(255,255,255,.8)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+#flowMode{position:fixed;inset:0;z-index:5000;display:none;flex-direction:column;justify-content:center;align-items:center;gap:16px;color:#4b3b3f;background:radial-gradient(circle at center,var(--flow-color,#f9e0d9),#fdf6f0 70%);backdrop-filter:blur(4px);animation:breathe 8s ease-in-out infinite}
+#flowModeInner{background:rgba(255,255,255,.7);padding:24px;border-radius:18px;box-shadow:var(--shadow);text-align:center;max-width:360px;width:calc(100% - 40px)}
+#flowMode h2{margin-top:0;margin-bottom:10px}
+#flowTimerDisplay{font-size:1.8rem;font-weight:bold;margin-top:10px;letter-spacing:1px}
+#flowControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#completionModal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:20px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.22);z-index:6000;display:none;min-width:260px}
+#completionModal h3{margin-top:0}
+.notification{position:fixed;top:20px;right:20px;padding:16px 24px;border-radius:12px;color:#fff;font-weight:bold;box-shadow:var(--shadow);z-index:1000;opacity:.95;font-size:16px}
+.idea-entry{background:#fff;padding:13px;border-radius:10px;margin:10px 0;box-shadow:var(--shadow)}.idea-stage{font-size:12px;color:#66527c;font-weight:bold}.energy-choice{display:block;width:100%;margin:8px 0;padding:12px;text-align:left;background:#f7f3f8;color:#403b3a;border:1px solid #ddd}.trend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trend-card{background:#fff;padding:12px;border:1px solid #e8e0ed;border-radius:10px}.weekly-report{background:#fff;padding:18px;border-radius:12px}.task-priority-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:10px 0}.priority-chip{padding:5px 9px;border-radius:7px;border:1px solid}.asap-chip{background:#f4edfb;border-color:#9566c5}.when-chip{background:#edf6ef;border-color:#57966c}.later-chip{background:#edf3fb;border-color:#5989c6}.wishlist-chip{background:#fff7e9;border-color:#d2a45d}
+@media(max-width:600px){.micro-step-grid{grid-template-columns:1fr}.calendar{gap:2px}.day-column{padding:3px;min-height:90px}.day-header{font-size:10px}.calendar-task{font-size:9px;padding:3px}.task-item{align-items:flex-start;flex-direction:column}.task-buttons{justify-content:flex-start}.spark-input-row{flex-direction:column}}
+@media print{body{background:#fff;padding:0}.rythem-header,.main-navigation,.view-section:not(#reflectView),#reflectView>h2,#reflectView>.view-intro,#reflectView>.content-card:first-of-type,.task-form,.task-buttons,#flowMode,#completionModal,.notification,audio,#topActions,button{display:none!important}.app-container{max-width:none;padding:0}.view-section{display:none!important}#reflectView{display:block!important}#reflectView>.content-card:last-child{display:block!important;box-shadow:none;border:0}#weeklyRecordPreview{display:block!important}.weekly-report{display:block!important;border:0}.weekly-report li{margin:4px 0}.calendar{page-break-inside:avoid}.content-card{box-shadow:none;break-inside:avoid}}
+</style>
+
+<style>
+/* 4 Projects + CEO Hour Border Styles & Caps */
+.proj-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#fffdf9;border:1px solid #e5d8cf;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:12.5px}
+.proj-pill{padding:4px 9px;border-radius:8px;background:#fbf7f1;cursor:pointer;font-weight:600;color:#403b3a}
+.proj-pill.locked{opacity:.65;background:#f3eef5}
+.proj-box-1{border:2px solid #6b5e5c !important}
+.proj-box-2{border:2.5px dotted #6b5e5c !important}
+.proj-box-3{border:2.5px dashed #6b5e5c !important}
+.proj-box-4{border:3.5px double #6b5e5c !important}
+.proj-box-5{border:2.5px dashed #806b70 !important;outline:1px dotted #806b70;outline-offset:2px;position:relative}
+.proj-box-5::after{content:"✦";position:absolute;top:4px;right:7px;font-size:11px;color:#806b70}
+.proj-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.8);color:#403b3a;margin-bottom:4px}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fbf7f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rythem">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+
+
+<style id="rythemEditorialSkin">
+:root {
+  --bg: #f6efe3 !important;
+  --text: #26334a !important;
+  --muted: #586375 !important;
+  --accent: #26334a !important;
+  --line: #ded5c8 !important;
+}
+body {
+  background: #f6efe3 !important;
+  color: #26334a !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+h1, h2, h3, .view-title {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  color: #26334a !important;
+  letter-spacing: -0.03em !important;
+}
+.card:not([style*="background"]):not(.postit-pad):not(.postit-sheet), .task-item, #reflection, .focus-calendar, .day-column {
+  background: #fffdf9 !important;
+  border: 1.5px solid #ded5c8 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 26px rgba(38, 51, 74, 0.05) !important;
+}
+input, select, textarea {
+  background: #fffdf9 !important;
+  border: 1.5px solid #cfc4b6 !important;
+  border-radius: 12px !important;
+  color: #26334a !important;
+}
+.proj-bar {
+  background: #fffdf9 !important;
+  border: 1.5px solid #ded5c8 !important;
+  border-radius: 16px !important;
+  padding: 10px 14px !important;
+}
+</style>
+
+</head>
+
+<body>
+<header class="rythem-header">
+  <h1 class="rythem-logo">Rythem</h1>
+  <p class="rythem-tagline">Find your rhythm. Build at your pace.</p>
+</header>
+
+<main class="app-container">
+  <section id="homeView" class="view-section active">
+    <div class="whisper-card">
+      <div class="whisper-label">Daily Whisper</div>
+      <p class="whisper-message" id="dailyWhisper">You are not behind. You are building at your own pace.</p>
+    </div>
+
+    <div id="homePostitCard" class="postit-home-card" style="background:#fff7bd" role="button" tabindex="0" aria-label="Open selected Post-it">
+      <div class="postit-home-head"><strong id="homePostitTitle">Your Post-it · 1</strong><button type="button" onclick="openPostIts()" style="margin:0;padding:5px 10px">Edit note ↗</button></div>
+      <div id="homePostitPreview" class="postit-home-scroll postit-note-empty">A little reminder for the things you want to keep in front of you.</div>
+    </div>
+
+    <div class="spark-card">
+      <div class="spark-label">A gentle beginning</div>
+      <h2>Your 5-Minute Spark</h2>
+      <p class="secondary-note">What is one tiny physical action you can begin today?</p>
+      <div class="spark-input-row">
+        <input id="sparkInput" type="text" placeholder="Open the laptop, put on your shoes...">
+        <button type="button" onclick="saveSpark()">Save Spark</button>
+      </div>
+      <p id="sparkDisplay" class="secondary-note"></p>
+    </div>
+
+    <div class="weekly-focus-card">
+      <details>
+        <summary>This Week's 3 Focus Areas</summary>
+        <p class="secondary-note">What three big things matter most by Sunday?</p>
+        <input id="weeklyFocus1" placeholder="Focus area 1">
+        <input id="weeklyFocus2" placeholder="Focus area 2">
+        <input id="weeklyFocus3" placeholder="Focus area 3">
+        <button type="button" onclick="saveWeeklyFocus()">Save Weekly Focus</button>
+      </details>
+    </div>
+
+    <div class="micro-step-heading">
+      <h2>Your 3 + 3 Micro-Steps</h2>
+      <p>Plan a small number of meaningful steps for each day. Add more whenever you need.</p>
+    </div>
+    <div class="content-card">
+      <h3>Add a task to your week</h3>
+      <div class="planner-form">
+        <input class="wide" id="plannerTaskName" placeholder="What would you like to do?">
+        <select id="plannerTaskDay" aria-label="Choose day">
+          <option value="Sun">Sunday</option><option value="Mon">Monday</option><option value="Tue">Tuesday</option><option value="Wed">Wednesday</option><option value="Thu">Thursday</option><option value="Fri">Friday</option><option value="Sat">Saturday</option>
+        </select>
+        <select id="plannerTaskCategory" aria-label="Task category"><option value="Work">Work / Business</option><option value="Life">Life / Personal</option></select>
+        <select id="plannerTaskType" aria-label="Task type"><option value="priority">Priority micro-task</option><option value="wishlist">Wishlist (optional)</option></select>
+        <select id="plannerTaskPriority" aria-label="Priority colour"><option value="asap">Purple · ASAP</option><option value="when" selected>Green · When you can</option><option value="later">Blue · When everything else is done</option></select>
+        <input id="plannerTaskTime" type="time" aria-label="Optional time">
+        <input id="plannerTaskTimer" type="number" min="0" placeholder="Timer minutes (optional)">
+        <button class="wide" id="addPlannerTask" type="button" onclick="addPlannerTask()">Add to my week</button>
+      </div>
+      <div class="task-priority-legend"><span class="priority-chip asap-chip">Purple · ASAP</span><span class="priority-chip when-chip">Green · When you can</span><span class="priority-chip later-chip">Blue · When everything else is done</span><span class="priority-chip wishlist-chip">Amber · Wishlist</span></div><p class="secondary-note">Choose a day now or change it later. Personal and Work tasks use related shades within the same priority colour.</p><button type="button" onclick="enableNativeNotifications()">Enable task reminders</button><button type="button" id="reopenFlowButton" onclick="reopenFlowMode()" style="display:none">Re-open Flow State</button>
+      <div id="plannerTaskList"></div>
+    </div>
+
+    <p class="secondary-note">All new tasks are managed in one place above. Previously saved scheduled tasks are preserved and remain available in your calendar.</p>
+  </section>
+
+  <section id="calendarView" class="view-section">
+    <h2 class="view-title">Weekly Calendar</h2>
+    <p class="view-intro">See how your time is taking shape throughout the week.</p>
+    <div id="calendarFocus" class="focus-calendar"></div>
+    <div class="calendar-planner">
+      <div class="calendar-section-title">Your planned micro-tasks</div>
+      <div class="calendar" id="calendar"></div>
+      <div class="calendar-section-title" style="margin-top:18px">Your wishlist · optional extras</div>
+      <div id="calendarWishlist"></div>
+    </div>
+    <button type="button" onclick="printWeek()" style="margin-top:15px">Print Week</button>
+  </section>
+
+  <section id="postitsView" class="view-section">
+    <h2 class="view-title">Post-it</h2>
+    <p class="view-intro">Five little pages. Choose a tab, write what matters, and it saves as you go.</p>
+    <div class="postit-pad" id="postitEditorCard" style="background:#fff7bd">
+      <div class="postit-tabs" id="postitTabs" role="tablist" aria-label="Choose a Post-it page">
+        <button type="button" class="active" data-postit-page="0" style="background:#fff7bd" role="tab" aria-selected="true" aria-label="Post-it page 1, yellow">1</button>
+        <button type="button" data-postit-page="1" style="background:#bfe5c5" role="tab" aria-selected="false" aria-label="Post-it page 2, mint green">2</button>
+        <button type="button" data-postit-page="2" style="background:#bfe4f7" role="tab" aria-selected="false" aria-label="Post-it page 3, sky blue">3</button>
+        <button type="button" data-postit-page="3" style="background:#ffd0d5" role="tab" aria-selected="false" aria-label="Post-it page 4, soft pink">4</button>
+        <button type="button" data-postit-page="4" style="background:#d9c5ef" role="tab" aria-selected="false" aria-label="Post-it page 5, lavender">5</button>
+      </div>
+      <div class="postit-page-label"><strong id="postitCurrentLabel">Page 1</strong></div>
+      <textarea id="postitText" class="postit-content" rows="12" placeholder="Write a list, a reminder, a thought to come back to..." aria-label="Write on this Post-it page"></textarea>
+      <div id="postitLinksBar" class="postit-links-bar" aria-label="Links on this Post-it page"></div>
+    </div>
+  </section>
+
+  <section id="ideasView" class="view-section">
+    <h2 class="view-title">Idea Parking Lot</h2>
+    <p class="view-intro">Save bright ideas here so your mind can stay clear today.</p>
+    <div class="content-card">
+      <textarea id="ideaInput" rows="4" placeholder="Capture an idea before it floats away..."></textarea>
+      <p class="secondary-note">Ideas can grow into projects. Update their journey whenever they move forward.</p>
+      <button type="button" onclick="addIdea()" style="margin-top:10px">Park This Idea</button>
+      <div id="ideaList" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <section id="reflectView" class="view-section">
+    <h2 class="view-title">Reflection & Wins</h2>
+    <p class="view-intro">Notice what worked, what felt heavy and what you want to carry forward.</p>
+    <div class="content-card">
+      <h3>Three Things That Worked Well</h3>
+      <p class="secondary-note">Small wins count. They all belong here.</p>
+      <input id="win1" placeholder="Something that worked well">
+      <input id="win2" placeholder="Another thing that worked well">
+      <input id="win3" placeholder="One more thing to celebrate">
+      <button type="button" onclick="saveWins()" style="margin-top:10px">Save My Wins</button>
+      <div id="winDisplay" style="margin-top:15px"></div>
+    </div>
+    <div id="reflection"><h2>Four-Week Trends & Reflection</h2></div>
+    <div class="content-card"><h2>My Weekly Record</h2><p class="secondary-note">Bring your focus, calendar, completed tasks, wins and ideas together in one printable record.</p><button type="button" onclick="printWeek()">Print / Save Weekly Record</button><div id="weeklyRecordPreview"></div><div id="retentionNotice" class="secondary-note"></div></div>
+  </section>
+</main>
+
+<nav class="main-navigation" aria-label="Main navigation">
+  <button class="active" data-view="homeView" onclick="showView('homeView',this)"><span class="nav-symbol">⌂</span>Home</button>
+  <button data-view="calendarView" onclick="showView('calendarView',this)"><span class="nav-symbol">▦</span>Calendar</button>
+  <button data-view="postitsView" onclick="showView('postitsView',this);renderPostIts()"><span class="nav-symbol">▤</span>Post-it</button>
+  <button data-view="ideasView" onclick="showView('ideasView',this)"><span class="nav-symbol">✧</span>Ideas</button>
+  <button data-view="reflectView" onclick="showView('reflectView',this)"><span class="nav-symbol">♡</span>Reflect</button>
+</nav>
+
+<div id="completionModal">
+  <h3>Lovely, another step completed.</h3>
+  <p>How is your energy after completing this task?</p>
+  <button class="energy-choice" type="button" onclick="recordFeeling('Low')">🔋 Low energy</button>
+  <button class="energy-choice" type="button" onclick="recordFeeling('Steady')">🌿 Steady energy</button>
+  <button class="energy-choice" type="button" onclick="recordFeeling('High')">☀️ High energy</button>
+  <button type="button" onclick="skipEnergyCheckIn()" style="background:#eee;color:#555">Not now</button>
+</div>
+
+<div id="flowMode">
+  <div id="flowModeInner">
+    <div id="flowArrival" style="opacity:0;transition:opacity 2s ease;font-style:italic">Arrive. Breathe. You're here now.</div>
+    <h2>Flow Mode</h2>
+    <p>Gentle focus is now active.</p>
+    <div id="flowTimerDisplay">--:--</div>
+    <audio id="flowAudio" loop preload="auto">
+      <source src="ambient%20track.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <div id="flowControls">
+      <button type="button" onclick="reopenFlowMode()">Re-open Fullscreen</button>
+      <button type="button" onclick="exitFlowMode()">Exit Flow Mode</button>
+      <button type="button" onclick="pauseTimerForTask()">Pause Timer</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+
+/* =========================================================
+   FOUNDING MEMBER LIFETIME PASS (CODE: RYTHEMFOUNDER2026)
+   ========================================================= */
+(function initFounderPass() {
+  const FOUNDER_KEY = "rythemFounderUnlocked";
+  const VALID_CODE = "RYTHEMFOUNDER2026";
+  const MONTHLY_URL = "https://payhip.com/b/U9dIa";
+  const APP_ONLY_URL = "https://payhip.com/b/90jHr";
+  const BUNDLE_URL = "Yhttps://payhip.com/b/vLl5A";
+
+  window.isFounderUnlocked = function() {
+    return localStorage.getItem(FOUNDER_KEY) === "true";
+  };
+
+  function injectFounderUI() {
+    const container = document.querySelector(".app-container");
+    if (container && !document.getElementById("founderStatusBar")) {
+      const bar = document.createElement("div");
+      bar.id = "founderStatusBar";
+      bar.className = "founder-bar";
+      container.insertBefore(bar, container.firstChild);
+    }
+
+    if (!document.getElementById("founderModalBackdrop")) {
+      const backdrop = document.createElement("div");
+      backdrop.id = "founderModalBackdrop";
+      backdrop.className = "founder-modal-backdrop";
+      backdrop.innerHTML = `
+        <div class="founder-modal" role="dialog" aria-modal="true" aria-labelledby="founderModalTitle">
+          <h3 id="founderModalTitle">Unlock Full Rythem Access</h3>
+          <p>Choose the calm option that fits you best, or enter your access code below:</p>
+          <ul class="founder-perks">
+            <li><strong>All 5 Post-it Pages</strong> (Yellow, Mint, Sky, Pink & Lavender)</li>
+            <li><strong>Full Flow Mode Timers</strong> & guided ambient focus</li>
+            <li><strong>Four-Week Energy Trends</strong> & Printable Weekly Record</li>
+          </ul>
+          <div style="display:grid;gap:8px;margin-bottom:12px">
+            <a href="${MONTHLY_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#edf6ef;color:#2f5c3d;border:1.5px solid #86b995;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px">Gentle Membership · £5/month (Stop anytime) ↗</a>
+            <a href="${APP_ONLY_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#fff;color:#403b3a;border:1.5px solid #806b70;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px">App Only · £19 One-Off Lifetime Unlock ↗</a>
+            <a href="${BUNDLE_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#806b70;color:#fff;text-decoration:none;padding:11px 14px;border-radius:10px;font-weight:700;font-size:14px">Founding Member Bundle · £39 Today (£79 Full) ↗</a>
+          </div>
+          <div class="founder-code-row">
+            <input id="founderCodeInput" type="text" placeholder="Enter unlock code..." aria-label="Founding Member unlock code">
+            <button type="button" id="founderUnlockSubmit">Unlock</button>
+          </div>
+          <div id="founderCodeMsg" class="founder-msg"></div>
+          <div style="text-align:right;margin-top:8px">
+            <button type="button" id="founderModalClose" style="background:#eee8e4;color:#554e4c;padding:7px 13px;font-size:13px">Close</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.style.display = "none";
+      });
+      document.getElementById("founderModalClose").onclick = () => {
+        backdrop.style.display = "none";
+      };
+      document.getElementById("founderUnlockSubmit").onclick = () => {
+        const input = document.getElementById("founderCodeInput");
+        const msg = document.getElementById("founderCodeMsg");
+        const code = (input.value || "").trim().toUpperCase();
+        if (code === VALID_CODE) {
+          localStorage.setItem(FOUNDER_KEY, "true");
+          msg.style.color = "#2f5c3d";
+          msg.textContent = "Welcome to Rythem Hub. All tools are now unlocked.";
+          setTimeout(() => {
+            backdrop.style.display = "none";
+            refreshFounderGates();
+          }, 700);
+        } else {
+          msg.style.color = "#9b3b3b";
+          msg.textContent = "That code did not match. Check your Payhip receipt and try again.";
+        }
+      };
+    }
+  }
+
+  window.openFounderModal = function(reasonText) {
+    injectFounderUI();
+    const backdrop = document.getElementById("founderModalBackdrop");
+    const msg = document.getElementById("founderCodeMsg");
+    if (msg) {
+      msg.style.color = "#625a57";
+      msg.textContent = reasonText || "";
+    }
+    backdrop.style.display = "flex";
+  };
+
+  function refreshFounderGates() {
+    injectFounderUI();
+    const unlocked = window.isFounderUnlocked();
+    const bar = document.getElementById("founderStatusBar");
+    if (bar) {
+      bar.classList.toggle("unlocked", unlocked);
+      bar.innerHTML = unlocked
+        ? `<span class="founder-badge">✦ Full Rythem Access Active</span><span style="color:#4a6b54;font-size:12px">All 5 Post-it pages, Flow Mode & Trends unlocked</span>`
+        : `<span class="founder-badge">Free Sanctuary · Page 1 Post-it & Daily Planner</span><button type="button" onclick="openFounderModal()" style="padding:6px 12px;font-size:12px;margin:0">Unlock Lifetime Pass ✦</button>`;
+    }
+
+    const tabs = document.getElementById("postitTabs");
+    if (tabs) {
+      tabs.querySelectorAll("button[data-postit-page]").forEach((btn) => {
+        const idx = Number(btn.dataset.postitPage);
+        if (idx > 0) {
+          btn.textContent = unlocked ? String(idx + 1) : `${idx + 1} 🔒`;
+        }
+      });
+    }
+
+    const reflectCard = document.getElementById("reflection");
+    if (reflectCard && !unlocked) {
+      reflectCard.innerHTML = `
+        <h2>Four-Week Trends & Reflection</h2>
+        <div class="founder-locked-card">
+          <p><strong>Member Feature:</strong> Unlock your 28-day energy patterns, completion insights, and printable Weekly Record.</p>
+          <button type="button" onclick="openFounderModal('Unlock Four-Week Trends & Printable Weekly Record with your access code.')">Unlock Full Access ✦</button>
+        </div>
+      `;
+    }
+  }
+
+  const origSelectPostit = window.selectPostitPage;
+  window.selectPostitPage = function(index) {
+    if (Number(index) > 0 && !window.isFounderUnlocked()) {
+      window.openFounderModal("Pages 2 to 5 are unlocked with a Gentle Membership or Lifetime Pass.");
+      return;
+    }
+    if (typeof origSelectPostit === "function") origSelectPostit(index);
+  };
+
+  const origStartFlow = window.startFlowModeForTask;
+  window.startFlowModeForTask = function(task) {
+    const mins = Number(task?.timer || 0);
+    if (mins > 5 && !window.isFounderUnlocked()) {
+      window.openFounderModal("Guided Flow Mode sessions over 5 minutes are unlocked with full access.");
+      return;
+    }
+    if (typeof origStartFlow === "function") origStartFlow(task);
+  };
+
+  const origRenderReflection = window.renderReflection;
+  window.renderReflection = function() {
+    if (typeof origRenderReflection === "function") origRenderReflection();
+    refreshFounderGates();
+  };
+
+
+  refreshFounderGates();
+})();
+
+
+/* =========================================================
+   EXISTING RYTHEM APP & SCHEDULER CODE
+   ========================================================= */
+
+const TASKS_KEY = "mindfulTaskSchedulerTasks";
+const REFLECTION_KEY = "mindfulTaskSchedulerReflection";
+
+let tasks = [];
+let selectedColor = "#ff6b6b";
+let draggingTask = null;
+let flowModeStarted = false;
+let activeTimerTask = null;
+let lastFlowTask = null;
+let pendingFeelingTask = null;
+let feelingsLog = [];
+let flowDismissed = false; // track if user dismissed Flow Mode for this session
+
+function saveTasks() {
+  localStorage.setItem(TASKS_KEY, JSON.stringify({
+    tasks,
+    selectedColor,
+    feelingsLog
+  }));
+}
+
+function loadTasks() {
+  const saved = localStorage.getItem(TASKS_KEY);
+  if (!saved) return;
+  try {
+    const data = JSON.parse(saved);
+    tasks = data.tasks || [];
+    selectedColor = data.selectedColor || "#ff6b6b";
+    feelingsLog = data.feelingsLog || [];
+  } catch (e) {}
+}
+
+function currentIsoWeekKey(d = new Date()) {
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+  return `${date.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+function saveReflection() {
+  const refHtml = document.getElementById("reflection").innerHTML;
+  localStorage.setItem(REFLECTION_KEY, JSON.stringify({
+    html: refHtml,
+    weekKey: currentIsoWeekKey()
+  }));
+}
+
+function loadReflection() {
+  const saved = localStorage.getItem(REFLECTION_KEY);
+  if (!saved) return false;
+  try {
+    const data = JSON.parse(saved);
+    if (data.weekKey !== currentIsoWeekKey()) {
+      localStorage.removeItem(REFLECTION_KEY);
+      return false;
+    }
+    if (data.html) {
+      document.getElementById("reflection").innerHTML = data.html;
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function printWeek() {
+  renderWeeklyRecord();
+  const printNode=document.getElementById('weeklyRecordPreview');
+  if(printNode) printNode.classList.add('print-active');
+  window.print();
+  if(printNode) printNode.classList.remove('print-active');
+}
+
+document.querySelectorAll('.color-sample').forEach(el => {
+  el.addEventListener('click', () => {
+    selectedColor = el.dataset.color;
+    document.querySelectorAll('.color-sample').forEach(s => s.style.border = '2px solid #fff');
+    el.style.border = '2px solid #333';
+    saveTasks();
+  });
+});
+
+function updateFlowTimerDisplay() {
+  const el = document.getElementById("flowTimerDisplay");
+  if (!el) return;
+  if (!activeTimerTask) {
+    el.textContent = "--:--";
+    return;
+  }
+  const nextActive = activeTimerTask.schedule.find(s => !s.done && (s.remaining || 0) > 0);
+  if (!nextActive) {
+    el.textContent = "Finished";
+    return;
+  }
+  const remaining = nextActive.remaining || 0;
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
+  el.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+function startFlowModeForTask(task) {
+  if (!task) return;
+  const firstSlot=(task.schedule||[]).find(s=>!s.done);
+  if(firstSlot && !firstSlot.remaining && task.timer>0) firstSlot.remaining=task.timer*60;
+  const flow = document.getElementById("flowMode");
+  flow.style.display = "flex";
+  const arrival = document.getElementById("flowArrival");
+  if (arrival) {
+    arrival.style.opacity = "1";
+    setTimeout(() => {
+      arrival.style.opacity = "0.6";
+    }, 3000);
+  }
+  flow.style.setProperty("--flow-color", task.color || "#f9e0d9");
+  const audio = document.getElementById("flowAudio");
+  if (audio) audio.play().catch(() => {});
+  if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+  flowModeStarted = true;
+  activeTimerTask = task;
+  lastFlowTask = task;
+  const reopen=document.getElementById("reopenFlowButton");if(reopen)reopen.style.display="none";
+  updateFlowTimerDisplay();
+}
+
+if(!window.rythemFlowTick){window.rythemFlowTick=setInterval(()=>{
+  if(!activeTimerTask || !activeTimerTask.schedule) return;
+  const slot=activeTimerTask.schedule.find(s=>!s.done && (s.remaining||0)>0);
+  if(slot){slot.remaining--;updateFlowTimerDisplay();}
+  else if(document.getElementById('flowMode').style.display==='flex' && activeTimerTask){document.getElementById('flowTimerDisplay').textContent='Finished';}
+},1000);}
+
+function reopenFlowMode() {
+  const task=activeTimerTask||lastFlowTask;
+  if (task && hasActiveTimer(task)) startFlowModeForTask(task);
+  else alert("No active timed task to reopen.");
+}
+
+function exitFlowMode() {
+  document.getElementById("flowMode").style.display = "none";
+  const audio = document.getElementById("flowAudio");
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+  flowModeStarted = false;
+  activeTimerTask = null;
+  updateFlowTimerDisplay();
+}
+
+function hasActiveTimer(task) {
+  return task && task.schedule.some(s => !s.done && (s.remaining || 0) > 0);
+}
+
+function pauseTimerForTask() {
+  if (!activeTimerTask) return;
+  lastFlowTask=activeTimerTask;
+  exitFlowMode();
+  const reopen=document.getElementById("reopenFlowButton");if(reopen)reopen.style.display="inline-block";
+  saveTasks();renderTasks();renderCalendar();renderReflection();
+}
+
+// Legacy quick-add form (no longer on the page, guarded so the app still starts)
+document.getElementById('addTaskBtn')?.addEventListener('click', () => {
+  const name = document.getElementById('taskName').value.trim();
+  const days = Array.from(document.querySelectorAll('.weekdays input:checked')).map(d => d.value);
+  const times = document.getElementById('taskTimes').value.split(',').map(t => t.trim()).filter(Boolean);
+  const timer = parseInt(document.getElementById('taskTimer').value) || 0;
+  if(!name || days.length===0 || times.length===0) return alert("Please complete all fields");
+
+  const task = { name, color: selectedColor, schedule: [], completed: false, timer, feeling: null };
+  // don't give remaining time yet; it will be set when the schedule time arrives
+  days.forEach(day => times.forEach(time => task.schedule.push({ day, time, done: false, skipped: false, remaining: 0, notified: { m10:false, m5:false, m2:false, now:false }, nativeIds: [] })));
+  tasks.push(task);
+
+  // schedule native notifications for this task when running inside Capacitor
+  if (isNativeLocalNotificationsAvailable()) scheduleNativeForTask(task).catch(()=>{});
+
+  // remove immediate start; timers will start when setInterval matches the scheduled time
+
+  saveTasks();
+  renderTasks();
+  document.getElementById('taskName').value = '';
+  document.getElementById('taskTimes').value = '';
+  document.getElementById('taskTimer').value = '';
+});
+
+// Stop timer button (legacy, guarded)
+document.getElementById('stopTimerBtn')?.addEventListener('click', () => {
+  if (!tasks.length) return alert("No tasks to stop.");
+  const ok = confirm("Stop the timer for all active tasks?");
+  if (!ok) return;
+  tasks.forEach(task => task.schedule.forEach(s => { s.remaining = 0; }));
+  exitFlowMode();
+  saveTasks();
+  renderTasks();
+  renderCalendar();
+  renderReflection();
+});
+
+function renderTasks() {
+  const list = document.getElementById('taskList');
+  if (!list) return;
+  list.innerHTML = '';
+  tasks.forEach((task, index) => {
+    const div = document.createElement('div');
+    div.className = 'task-item';
+    div.style.borderLeft = `6px solid ${task.color}`;
+
+    const info = document.createElement('div');
+    info.className = 'task-info';
+    info.innerHTML = `<strong>${task.name}</strong>
+                      <small>${task.schedule.map(s => s.day+' '+s.time).join(', ')}</small>
+                      ${task.timer>0?`<small>Timer: ${task.timer} min</small>`:''}
+                      ${task.feeling?`<small>Feeling: ${task.feeling}</small>`:''}`;
+
+    const buttons = document.createElement('div');
+    buttons.className = 'task-buttons';
+
+    const doneBtn = document.createElement('button');
+    doneBtn.textContent = 'Done';
+    doneBtn.addEventListener('click', () => confirmDone(task));
+
+    const editBtn = document.createElement('button');
+    editBtn.textContent = 'Edit';
+    editBtn.addEventListener('click', () => editTask(task));
+
+    const delBtn = document.createElement('button');
+    delBtn.textContent = 'Delete';
+    delBtn.addEventListener('click', () => {
+      // cancel native notifications for this task before deleting
+      if (isNativeLocalNotificationsAvailable()) cancelNativeForTask(task).catch(()=>{});
+      tasks.splice(index,1);
+      if (activeTimerTask === task) exitFlowMode();
+      saveTasks();
+      renderTasks();
+      renderCalendar();
+      renderReflection();
+    });
+
+    const stopBtn = document.createElement('button');
+    stopBtn.textContent = 'Stop Timer';
+    stopBtn.addEventListener('click', () => {
+      task.schedule.forEach(s => s.remaining = 0);
+      if (activeTimerTask === task) exitFlowMode();
+      saveTasks();
+      renderTasks();
+      renderCalendar();
+      renderReflection();
+    });
+
+    // Skip button
+    const skipBtn = document.createElement('button');
+    skipBtn.textContent = 'Skip';
+    skipBtn.addEventListener('click', () => skipTask(task));
+
+    buttons.appendChild(doneBtn);
+    buttons.appendChild(editBtn);
+    buttons.appendChild(delBtn);
+    if (task.timer > 0) buttons.appendChild(stopBtn);
+    buttons.appendChild(skipBtn);
+
+    div.appendChild(info);
+    div.appendChild(buttons);
+    list.appendChild(div);
+  });
+  renderCalendar();
+  renderReflection();
+}
+
+function editTask(task) {
+  const newName = prompt("Edit task name:", task.name);
+  if(newName) task.name = newName;
+
+  const newTimes = prompt("Edit times (comma separated 24h):", task.schedule.map(s=>s.time).join(','));
+  if(newTimes) {
+    const days = [...new Set(task.schedule.map(s=>s.day))];
+
+    // cancel any native notifications tied to this task's existing slots before editing
+    if (isNativeLocalNotificationsAvailable()) cancelNativeForTask(task).catch(()=>{});
+
+    task.schedule = [];
+    // initialize remaining to 0 so timer doesn't start until the scheduled time
+    days.forEach(day => newTimes.split(',').map(t=>t.trim()).filter(Boolean).forEach(time => {
+      task.schedule.push({ day, time, done:false, skipped:false, remaining: 0, notified: { m10:false, m5:false, m2:false, now:false }, nativeIds: [] });
+    }));
+
+    // schedule native notifications for the updated times
+    if (isNativeLocalNotificationsAvailable()) scheduleNativeForTask(task).catch(()=>{});
+  }
+
+  const newTimer = prompt("Edit timer (minutes, 0 for none):", task.timer);
+  if(newTimer!==null) task.timer = parseInt(newTimer) || 0;
+  saveTasks();
+  renderTasks();
+}
+
+function confirmDone(task) {
+  const yes=confirm(`Have you fully completed "${task.name}"?
+Press OK for Yes, Cancel for No`);
+  if(yes){pendingFeelingTask=task;pendingPlannerTaskId=null;document.getElementById('completionModal').style.display='block';}
+}
+function recordFeeling(state){
+  const stamp=new Date().toISOString();
+  if(pendingPlannerTaskId){const data=safePlannerData();const item=data.find(x=>x.id===pendingPlannerTaskId);if(item){item.done=true;item.energy=state;item.completedAt=stamp;if(item.schedule&&item.schedule[0]){item.schedule[0].done=true;if(isNativeLocalNotificationsAvailable())cancelNativeNotificationsBySlot(item.schedule[0]).then(()=>savePlannerData(safePlannerData())).catch(()=>{});}savePlannerData(data);}pendingPlannerTaskId=null;}
+  else if(pendingFeelingTask){pendingFeelingTask.completed=true;pendingFeelingTask.feeling=state;pendingFeelingTask.schedule.forEach(slot=>{slot.done=true;if(isNativeLocalNotificationsAvailable())cancelNativeNotificationsBySlot(slot).catch(()=>{});});feelingsLog.push({task:pendingFeelingTask.name,feeling:state,date:stamp});pendingFeelingTask=null;saveTasks();}
+  document.getElementById('completionModal').style.display='none';renderTasks();renderPlannerTasks();renderCalendar();renderReflection();
+}
+function skipEnergyCheckIn(){
+ if(pendingPlannerTaskId){const data=safePlannerData();const item=data.find(x=>x.id===pendingPlannerTaskId);if(item){item.done=true;item.completedAt=new Date().toISOString();item.energy=null;if(item.schedule&&item.schedule[0]){item.schedule[0].done=true;if(isNativeLocalNotificationsAvailable())cancelNativeNotificationsBySlot(item.schedule[0]).then(()=>savePlannerData(safePlannerData())).catch(()=>{});}savePlannerData(data);}pendingPlannerTaskId=null;}
+ else if(pendingFeelingTask){pendingFeelingTask.completed=true;pendingFeelingTask.schedule.forEach(s=>s.done=true);saveTasks();pendingFeelingTask=null;}
+ document.getElementById('completionModal').style.display='none';renderTasks();renderPlannerTasks();renderCalendar();renderReflection();
+}
+
+// --- Skip & Notification helpers ---
+function skipTask(task) {
+  const reason = prompt("Why are you skipping?\n(optional)");
+
+  task.schedule.forEach(s => {
+    if (!s.done) {
+      s.skipped = true;
+      s.done = true;
+      if (isNativeLocalNotificationsAvailable()) cancelNativeNotificationsBySlot(s).catch(()=>{});
+    }
+  });
+
+  if (!task.skipLog) task.skipLog = [];
+  task.skipLog.push({
+    reason: reason || "No reason given",
+    date: new Date().toISOString()
+  });
+
+  saveTasks();
+  renderTasks();
+  renderCalendar();
+  renderReflection();
+}
+
+function skipTaskWithReason(task, scheduleItem) {
+  const reason = prompt(
+    "Why are you skipping this?\n\nOptions:\n- Rest\n- Overwhelm\n- Not aligned\n- Forgot\n- Other"
+  );
+
+  scheduleItem.done = true;
+  scheduleItem.skipped = true;
+  scheduleItem.skipReason = reason || "Unknown";
+  if (isNativeLocalNotificationsAvailable()) cancelNativeNotificationsBySlot(scheduleItem).catch(()=>{});
+
+  saveTasks();
+  renderTasks();
+  renderCalendar();
+  renderReflection();
+}
+
+function skipTaskForWeek(task) {
+  const now = new Date();
+
+  task.schedule.forEach(s => {
+    // cancel existing natives first for each slot
+    if (isNativeLocalNotificationsAvailable()) cancelNativeNotificationsBySlot(s).catch(()=>{});
+
+    const [h, m] = s.time.split(':').map(Number);
+    let next = new Date();
+
+    next.setDate(now.getDate() + 7);
+    next.setHours(h);
+    next.setMinutes(m);
+
+    s.day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][next.getDay()];
+    s.time = `${String(next.getHours()).padStart(2,'0')}:${String(next.getMinutes()).padStart(2,'0')}`;
+    s.done = false;
+    s.remaining = 0;
+
+    // mark that it was intentionally skipped
+    s.skipped = true;
+    s.skipReason = "week";
+  });
+
+  // reschedule native notifications for the new times
+  if (isNativeLocalNotificationsAvailable()) scheduleNativeForTask(task).catch(()=>{});
+
+  saveTasks();
+  renderTasks();
+  renderCalendar();
+  renderReflection();
+}
+
+function skipFromNotif(taskIndex, time) {
+  const task = tasks[taskIndex];
+  if (!task) return;
+  const slot = task.schedule.find(s => s.time === time && !s.done);
+  if (!slot) return;
+  skipTaskWithReason(task, slot);
+  document.querySelectorAll('.notification').forEach(n=>n.remove());
+}
+
+function skipForWeekFromNotif(taskIndex, time) {
+  const task = tasks[taskIndex];
+  if (!task) return;
+  skipTaskForWeek(task);
+  document.querySelectorAll('.notification').forEach(n=>n.remove());
+}
+
+function snooze(taskIndex, time) {
+  const task = tasks[taskIndex];
+  const slot = task.schedule.find(s => s.time === time && !s.done);
+  if(!slot) return;
+  const [hour, min] = slot.time.split(':').map(Number);
+  let date = new Date();
+  date.setHours(hour);
+  date.setMinutes(min + 10);
+  slot.time = `${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`;
+  // set remaining to 10 minutes (snooze period) so it will count down when snoozed
+  slot.remaining = 10 * 60;
+
+  // cancel and reschedule native notifications for this slot
+  if (isNativeLocalNotificationsAvailable()) {
+    cancelNativeNotificationsBySlot(slot).catch(()=>{});
+    scheduleNativeNotificationsForSlot(task, slot).catch(()=>{});
+  }
+
+  saveTasks();
+  renderTasks();
+  renderCalendar();
+  document.querySelectorAll('.notification').forEach(n=>n.remove());
+}
+
+function completeFromNotif(taskIndex, time, yes) {
+  const task = tasks[taskIndex];
+  const slot = task.schedule.find(s => s.time === time && !s.done);
+  if(!slot) return;
+  if(yes) {
+    slot.done = true;
+    if (isNativeLocalNotificationsAvailable()) cancelNativeNotificationsBySlot(slot).catch(()=>{});
+  }
+  saveTasks();
+  renderTasks();
+  renderCalendar();
+  renderReflection();
+  document.querySelectorAll('.notification').forEach(n=>n.remove());
+}
+
+// --- Native notifications (Capacitor) wrapper ---
+function isNativeLocalNotificationsAvailable() {
+  return !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications);
+}
+
+async function requestNativeNotifPermission() {
+  try {
+    const ln = window.Capacitor?.Plugins?.LocalNotifications;
+    if (!ln || !ln.requestPermissions) return false;
+    const perm = await ln.requestPermissions();
+    // plugin responses vary; be permissive in checking granted state
+    return !!(perm && (perm.display === 'granted' || perm.displayPermission === 'granted' || perm.granted));
+  } catch (e) {
+    console.warn('Native notif permission request failed', e);
+    return false;
+  }
+}
+
+function hashStr(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = ((h << 5) - h) + str.charCodeAt(i);
+    h |= 0;
+  }
+  return Math.abs(h);
+}
+
+function dayNameToIndex(day) {
+  return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(day);
+}
+
+function nextDateForDayTime(dayName, timeStr) {
+  const [h, m] = timeStr.split(':').map(Number);
+  const targetIndex = dayNameToIndex(dayName);
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0);
+  // advance until we hit the requested weekday
+  let attempts = 0;
+  while (d.getDay() !== targetIndex && attempts < 8) { d.setDate(d.getDate() + 1); attempts++; }
+  // if the computed time is in the past for today, move to next week
+  if (d.getTime() <= now.getTime()) d.setDate(d.getDate() + 7);
+  return d;
+}
+
+async function scheduleNativeNotificationsForSlot(task, slot) {
+  try {
+    if (!isNativeLocalNotificationsAvailable()) return;
+    const ln = window.Capacitor.Plugins.LocalNotifications;
+    if (!ln || !ln.schedule) return;
+
+    // compute base date for this slot
+    const base = nextDateForDayTime(slot.day, slot.time);
+    const baseId = hashStr(task.name + '|' + slot.day + '|' + slot.time) % 1000000000;
+    const notifications = [
+      { id: baseId + 1, title: `${task.name} — starts in 10 minutes`, body: task.name, schedule: { at: new Date(base.getTime() - 10 * 60 * 1000) } },
+      { id: baseId + 2, title: `${task.name} — starts in 5 minutes`,  body: task.name, schedule: { at: new Date(base.getTime() - 5 * 60 * 1000) } },
+      { id: baseId + 3, title: `${task.name} — starts in 2 minutes`,  body: task.name, schedule: { at: new Date(base.getTime() - 2 * 60 * 1000) } },
+      { id: baseId + 4, title: `${task.name} — starting now`,        body: task.name, schedule: { at: base } },
+    ];
+
+    await ln.schedule({ notifications });
+    slot.nativeIds = notifications.map(n => n.id);
+    saveTasks();
+  } catch (e) {
+    console.warn('Error scheduling native notifications', e);
+  }
+}
+
+async function cancelNativeNotificationsBySlot(slot) {
+  try {
+    if (!isNativeLocalNotificationsAvailable()) return;
+    const ln = window.Capacitor.Plugins.LocalNotifications;
+    if (!ln) return;
+    if (!slot.nativeIds || !slot.nativeIds.length) return;
+
+    // Capacitor plugin supports cancel with array or object, try both
+    try {
+      await ln.cancel({ notifications: slot.nativeIds.map(id => ({ id })) });
+    } catch (e) {
+      try { await ln.cancel(slot.nativeIds); } catch (_) {}
+    }
+    delete slot.nativeIds;
+    saveTasks();
+  } catch (e) {
+    console.warn('Error cancelling native notifications', e);
+  }
+}
+
+async function scheduleNativeForTask(task) {
+  if (!isNativeLocalNotificationsAvailable()) return;
+  for (const slot of task.schedule) {
+    if (slot.done || slot.skipped) continue;
+    // avoid scheduling duplicates
+    if (slot.nativeIds && slot.nativeIds.length) continue;
+    await scheduleNativeNotificationsForSlot(task, slot);
+  }
+}
+
+async function cancelNativeForTask(task) {
+  if (!isNativeLocalNotificationsAvailable()) return;
+  for (const slot of task.schedule || []) {
+    await cancelNativeNotificationsBySlot(slot);
+  }
+}
+
+
+
+// =============================================
+// RYTHEM: CALENDAR + REFLECTION + NOTIFICATIONS
+// =============================================
+
+function safePlannerData() {
+  try { const data = JSON.parse(localStorage.getItem("rythemPlannerTasks") || "[]"); return Array.isArray(data) ? data : []; }
+  catch (_) { return []; }
+}
+function savePlannerData(data) { localStorage.setItem("rythemPlannerTasks", JSON.stringify(data)); }
+function addPlannerTask() {
+  const name = document.getElementById("plannerTaskName").value.trim();
+  if (!name) return alert("Add a task first.");
+  const day = document.getElementById("plannerTaskDay").value;
+  const category = document.getElementById("plannerTaskCategory").value;
+  const type = document.getElementById("plannerTaskType").value;
+  const priority = document.getElementById("plannerTaskPriority").value;
+  const time = document.getElementById("plannerTaskTime").value || "Anytime";
+  const timer = Math.max(0, parseInt(document.getElementById("plannerTaskTimer").value, 10) || 0);
+  const data = safePlannerData();
+  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,day,category,type,priority,time,timer,done:false,energy:null,createdAt:new Date().toISOString(),schedule:[{day,time,done:false,skipped:false,remaining:0,notified:{m10:false,m5:false,m2:false,now:false},nativeIds:[]}]};
+  data.push(item);
+  savePlannerData(data);
+  if(time!=="Anytime" && isNativeLocalNotificationsAvailable()) scheduleNativeNotificationsForSlot(item,item.schedule[0]).then(()=>savePlannerData(data)).catch(()=>{});
+  document.getElementById("plannerTaskName").value = "";
+  document.getElementById("plannerTaskTime").value = "";
+  document.getElementById("plannerTaskTimer").value = "";
+  renderPlannerTasks(); renderCalendar();
+}
+function togglePlannerTask(id) {
+  const data=safePlannerData(); const item=data.find(x=>x.id===id); if(!item) return;
+  if(item.done){item.done=false;item.completedAt=null;item.energy=null;savePlannerData(data);renderPlannerTasks();renderCalendar();renderReflection();return;}
+  pendingPlannerTaskId=id; pendingFeelingTask=null;
+  document.getElementById("completionModal").style.display="block";
+}
+let pendingPlannerTaskId=null;
+function deletePlannerTask(id) { const data=safePlannerData();const item=data.find(x=>x.id===id);if(item&&item.schedule&&item.schedule[0]&&isNativeLocalNotificationsAvailable())cancelNativeNotificationsBySlot(item.schedule[0]).catch(()=>{});savePlannerData(data.filter(x=>x.id!==id)); renderPlannerTasks(); renderCalendar(); renderReflection(); }
+function movePlannerTask(id, type) { const data=safePlannerData(); const item=data.find(x=>x.id===id); if(item) item.type=type; savePlannerData(data); renderPlannerTasks(); renderCalendar(); }
+function startPlannerFlow(item){
+  if(!item || !item.timer) return alert('Add a timer duration to this task first.');
+  const pseudo={name:item.name,color:plannerPriorityColor(item),timer:item.timer,schedule:[{day:item.day,time:item.time||'Anytime',done:false,remaining:item.timer*60}]};
+  startFlowModeForTask(pseudo);
+}
+function plannerPriorityColor(item){return item.category==='Work'?({asap:'#9566c5',when:'#57966c',later:'#5989c6'}[item.priority||'when']):({asap:'#b995d8',when:'#86b995',later:'#83a9d8'}[item.priority||'when']);}
+function plannerTaskPalette(item){
+  const palettes={
+    Work:{asap:{bg:'#f0e7f8',border:'#9566c5',text:'#54366f'},when:{bg:'#e4f0e7',border:'#57966c',text:'#315b3e'},later:{bg:'#e3ecf8',border:'#5989c6',text:'#31557f'}},
+    Life:{asap:{bg:'#f7f0fb',border:'#b995d8',text:'#684d83'},when:{bg:'#eff7f0',border:'#86b995',text:'#42694d'},later:{bg:'#eef4fc',border:'#83a9d8',text:'#45688f'}}
+  };
+  if(item.type==='wishlist')return {bg:'#fff7e9',border:'#d2a45d',text:'#765329'};
+  return (palettes[item.category==='Work'?'Work':'Life'][item.priority||'when']);
+}
+function plannerTimeValue(value){
+  if(!value||value==='Anytime')return Number.POSITIVE_INFINITY;
+  const match=String(value).match(/^(\d{1,2}):(\d{2})$/);
+  return match?Number(match[1])*60+Number(match[2]):Number.POSITIVE_INFINITY;
+}
+function renderPlannerTasks() {
+  const host=document.getElementById("plannerTaskList"); if(!host) return;
+  const data=safePlannerData(); host.innerHTML="";
+  if(!data.length){host.innerHTML='<p class="secondary-note">Your planned tasks will appear here.</p>';return;}
+  const categories=[{key:'Work',label:'Work & Business',accent:'#8060a8'},{key:'Life',label:'Personal & Life',accent:'#648b70'}];
+  categories.forEach(group=>{
+    const items=data.filter(item=>(item.category||'Life')===group.key).sort((a,b)=>{
+      const byTime=plannerTimeValue(a.time)-plannerTimeValue(b.time);
+      if(byTime!==0)return byTime;
+      const priorityOrder={asap:0,when:1,later:2};
+      return (priorityOrder[a.priority||'when']??1)-(priorityOrder[b.priority||'when']??1);
+    });
+    if(!items.length)return;
+    const section=document.createElement('section');section.className='planner-group';section.style.setProperty('--group-accent',group.accent);
+    const heading=document.createElement('h4');heading.className='planner-group-title';heading.textContent=group.label;section.appendChild(heading);
+    const list=document.createElement('div');list.className='planner-group-list';
+    items.forEach(item=>{
+      const palette=plannerTaskPalette(item);
+      const row=document.createElement("div"); row.className='planner-task '+(item.type==='priority'?'priority':'wishlist')+(item.done?' done':'');
+      row.dataset.priority=item.priority||'when';row.style.background=palette.bg;row.style.borderColor=palette.border;row.style.color=palette.text;
+      const info=document.createElement('div'); info.style.flex='1';info.className='task-info';
+      const label=document.createElement('strong'); label.textContent=(item.done?'✓ ':'')+item.day+' · '+item.name+(item.time&&item.time!=='Anytime'?' · '+item.time:'');
+      const meta=document.createElement('small'); meta.textContent=item.type==='wishlist'?'Wishlist · optional':({asap:'ASAP',when:'When you can',later:'When everything else is done'}[item.priority||'when'])+(item.timer?' · '+item.timer+' min timer':'');
+      info.append(label,document.createElement('br'),meta); if(item.energy){const energy=document.createElement('small');energy.textContent='Energy after task: '+item.energy;info.append(document.createElement('br'),energy);}
+      const actions=document.createElement('div'); actions.className='task-buttons';
+      const done=document.createElement('button'); done.textContent=item.done?'Undo':'Done'; done.onclick=()=>togglePlannerTask(item.id);
+      const edit=document.createElement('button'); edit.textContent='Edit'; edit.onclick=()=>editPlannerTask(item.id);
+      const move=document.createElement('button'); move.textContent='Move day'; move.onclick=()=>{const next=prompt('Move this task to which day? Sun, Mon, Tue, Wed, Thu, Fri or Sat',item.day);if(next){const day=next.trim().slice(0,3);if(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].includes(day)){item.day=day;if(item.schedule&&item.schedule[0])item.schedule[0].day=day;savePlannerData(data);renderPlannerTasks();renderCalendar();}else alert('Please enter a valid weekday.');}};
+      if(item.type==='priority' && item.timer){const flow=document.createElement('button');flow.textContent='Flow';flow.onclick=()=>startPlannerFlow(item);actions.append(flow);}
+      const skip=document.createElement('button');skip.textContent='Skip';skip.onclick=()=>{if(!confirm('Skip this task for now?'))return;item.done=true;item.skipped=true;item.completedAt=new Date().toISOString();if(item.schedule&&item.schedule[0]){item.schedule[0].done=true;item.schedule[0].skipped=true;if(isNativeLocalNotificationsAvailable())cancelNativeNotificationsBySlot(item.schedule[0]).catch(()=>{});}savePlannerData(data);renderPlannerTasks();renderCalendar();renderReflection();};
+      const skipWeek=document.createElement('button');skipWeek.textContent='Skip week';skipWeek.onclick=()=>{if(!confirm('Move this task to the same day next week?'))return;const d=new Date();const target=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(item.day);let delta=(target-d.getDay()+7)%7;if(delta===0)delta=7;d.setDate(d.getDate()+delta);item.day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];if(item.schedule&&item.schedule[0]){item.schedule[0].day=item.day;item.schedule[0].done=false;item.schedule[0].skipped=true;if(isNativeLocalNotificationsAvailable())cancelNativeNotificationsBySlot(item.schedule[0]).then(()=>scheduleNativeNotificationsForSlot(item,item.schedule[0])).catch(()=>{});}item.done=false;item.skipped=false;savePlannerData(data);renderPlannerTasks();renderCalendar();};
+      const snooze=document.createElement('button');snooze.textContent='Snooze 10m';snooze.onclick=()=>{if(!item.schedule||!item.schedule[0])return alert('Add a scheduled time before snoozing.');const slot=item.schedule[0];const d=new Date();d.setMinutes(d.getMinutes()+10);slot.day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];slot.time=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');item.day=slot.day;item.time=slot.time;if(isNativeLocalNotificationsAvailable()){cancelNativeNotificationsBySlot(slot).then(()=>scheduleNativeNotificationsForSlot(item,slot)).then(()=>savePlannerData(data)).catch(()=>{});}savePlannerData(data);renderPlannerTasks();renderCalendar();};
+      const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>deletePlannerTask(item.id);
+      actions.append(done,edit,move,skip,skipWeek,snooze,del);row.append(info,actions);list.appendChild(row);
+    });
+    section.appendChild(list);host.appendChild(section);
+  });
+}
+function editPlannerTask(id){
+ const data=safePlannerData(),item=data.find(x=>x.id===id);if(!item)return;
+ const name=prompt('Edit task name:',item.name);if(name===null)return;if(name.trim())item.name=name.trim();
+ const day=prompt('Choose day: Sun, Mon, Tue, Wed, Thu, Fri or Sat',item.day);if(day!==null){const d=day.trim().slice(0,3);if(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].includes(d))item.day=d;}
+ const category=prompt('Category: Work or Life',item.category);if(category!==null)item.category=/^work$/i.test(category.trim())?'Work':'Life';
+ const type=prompt('Type: Priority or Wishlist',item.type==='wishlist'?'Wishlist':'Priority');if(type!==null)item.type=/^wish/i.test(type.trim())?'wishlist':'priority';
+ if(item.type==='priority'){const pr=prompt('Priority: ASAP, When you can, or Later',item.priority||'when');if(pr!==null){const v=pr.toLowerCase();item.priority=v.includes('asap')?'asap':v.includes('later')?'later':'when';}}
+ const time=prompt('Time (HH:MM) or Anytime',item.time||'Anytime');if(time!==null)item.time=time.trim()||'Anytime';
+ const timer=prompt('Timer minutes (0 for none)',String(item.timer||0));if(timer!==null)item.timer=Math.max(0,parseInt(timer,10)||0);
+ if(item.schedule&&item.schedule[0]){item.schedule[0].day=item.day;item.schedule[0].time=item.time;item.schedule[0].done=item.done;}savePlannerData(data);if(item.time!=='Anytime'&&isNativeLocalNotificationsAvailable()&&!item.done){if(item.schedule&&item.schedule[0])cancelNativeNotificationsBySlot(item.schedule[0]).then(()=>scheduleNativeNotificationsForSlot(item,item.schedule[0])).then(()=>savePlannerData(data)).catch(()=>{});}renderPlannerTasks();renderCalendar();renderReflection();
+}
+function renderCalendar() {
+  const calendar=document.getElementById("calendar"); if(!calendar) return;
+  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const focusHost=document.getElementById('calendarFocus');
+  const focus=JSON.parse(localStorage.getItem('rythemWeeklyFocus')||'[]');
+  if(focusHost){const items=focus.filter(x=>String(x||'').trim());focusHost.innerHTML='<strong>This week’s main focus</strong>'+(items.length?'<ul>'+items.map(x=>'<li>'+escapePlannerText(x)+'</li>').join('')+'</ul>':'<p class="secondary-note">Add your three focus areas on Home to keep your bigger intentions visible here.</p>');}
+  const planned=safePlannerData();
+  calendar.innerHTML='';
+  days.forEach(day=>{
+    const col=document.createElement('div'); col.className='day-column';
+    const heading=document.createElement('div'); heading.className='day-header'; heading.textContent=day; col.appendChild(heading);
+    const core=document.createElement('div'); core.className='calendar-priority calendar-day-tasks';
+    planned.filter(x=>x.day===day&&x.type==='priority').sort((a,b)=>(a.category||'').localeCompare(b.category||'')).forEach(item=>core.appendChild(calendarTaskNode(item)));
+    if(!core.children.length){const empty=document.createElement('small');empty.textContent='No priority steps';empty.style.color='#68776d';core.appendChild(empty);}
+    col.appendChild(core); calendar.appendChild(col);
+  });
+  const wish=document.getElementById('calendarWishlist');
+  if(wish){wish.innerHTML='';const extras=planned.filter(x=>x.type==='wishlist');
+    if(!extras.length){wish.innerHTML='<p class="secondary-note">Your optional tasks will wait here until you feel like choosing one.</p>';}
+    extras.forEach(item=>{const row=calendarTaskNode(item);row.classList.add('wishlist');row.style.display='inline-flex';row.style.margin='4px';wish.appendChild(row);});
+  }
+  // Preserve and display legacy scheduled tasks in the relevant day columns as optional extras.
+  days.forEach((day,index)=>{
+    const col=calendar.children[index]; if(!col) return;
+    tasks.forEach(task=>(task.schedule||[]).forEach(slot=>{if(slot.day!==day)return;const node=document.createElement('div');node.className='calendar-task'+(slot.done?' done':'');node.style.background=task.color||'#806b70';node.textContent=(slot.time||'')+' '+task.name+(slot.done?' ✓':'');node.title=slot.skipped?'Skipped':(slot.done?'Completed':'Existing scheduled task');if(slot.done)node.style.opacity='.55';node.onclick=()=>{if(!slot.done&&task.timer>0){slot.remaining=slot.remaining||task.timer*60;startFlowModeForTask(task);saveTasks();}else if(!slot.done&&confirm('Mark "'+task.name+'" as complete?')){slot.done=true;saveTasks();renderTasks();renderCalendar();}};col.appendChild(node);}));
+  });
+}
+function calendarTaskNode(item){
+  const node=document.createElement('div');node.className='calendar-task'+(item.done?' done':'');
+  node.textContent=(item.time&&item.time!=='Anytime'?item.time+' ':'')+(item.category==='Work'?'W · ':'L · ')+item.name+(item.done?' ✓':'');
+  node.title=item.type==='priority'?({asap:'ASAP',when:'When you can',later:'When everything else is done'}[item.priority||'when']+' · '+item.category):'Optional wishlist task';
+  node.style.cursor='pointer';node.style.background=item.type==='wishlist'?'#fff7e9':(item.category==='Work'?({asap:'#9566c5',when:'#57966c',later:'#5989c6'}[item.priority||'when']):({asap:'#b995d8',when:'#86b995',later:'#83a9d8'}[item.priority||'when']));node.style.color=item.type==='wishlist'?'#765329':'#fff';node.style.border='1px solid '+(item.type==='wishlist'?'#d2a45d':node.style.background);node.onclick=()=>togglePlannerTask(item.id);return node;
+}
+function escapePlannerText(value){const d=document.createElement('div');d.textContent=String(value);return d.innerHTML;}
+
+function renderReflection() {
+  const reflection=document.getElementById('reflection');if(!reflection)return;
+  const cutoff=Date.now()-28*86400000;const planned=safePlannerData();
+  const recent=planned.filter(x=>x.completedAt&&new Date(x.completedAt).getTime()>=cutoff);
+  const energies={Low:0,Steady:0,High:0};recent.forEach(x=>{if(energies[x.energy]!==undefined)energies[x.energy]++;});
+  const byDay={Sun:0,Mon:0,Tue:0,Wed:0,Thu:0,Fri:0,Sat:0};recent.forEach(x=>{if(byDay[x.day]!==undefined)byDay[x.day]++;});
+  const bestDay=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0];
+  const ideas=JSON.parse(localStorage.getItem('rythemIdeas')||'[]');
+  const stages={Captured:0,Exploring:0,Developing:0,'Taking shape':0,'Brought to life':0};ideas.forEach(i=>{const st=i.stage||'Captured';if(stages[st]!==undefined)stages[st]++;});
+  const work=recent.filter(x=>x.category==='Work').length,life=recent.filter(x=>x.category==='Life').length;
+  const completed=recent.length;
+  reflection.innerHTML=`<h2>Four-Week Trends & Reflection</h2><p class="secondary-note">A gentle look at the last 28 days. These are observations from the check-ins and tasks you chose to record, not judgements or diagnoses.</p>
+  <div class="trend-grid"><div class="trend-card"><strong>${completed}</strong><br><small>Priority tasks completed</small></div><div class="trend-card"><strong>${energies.High}</strong><br><small>High-energy completions</small></div><div class="trend-card"><strong>${work}</strong><br><small>Work tasks completed</small></div><div class="trend-card"><strong>${life}</strong><br><small>Personal tasks completed</small></div></div>
+  <h3>Energy after completing tasks</h3><p>Low: ${energies.Low} · Steady: ${energies.Steady} · High: ${energies.High}</p>
+  <h3>Days with most recorded completions</h3><p>${completed?bestDay[0]+' currently has the most recorded completions ('+bestDay[1]+').':'Complete tasks and add optional energy check-ins to begin noticing patterns.'}</p>
+  <h3>Your Idea Journey</h3><p>Captured ${stages.Captured} · Exploring ${stages.Exploring} · Developing ${stages.Developing} · Taking shape ${stages['Taking shape']} · Brought to life ${stages['Brought to life']}</p>
+  <p class="secondary-note">Patterns become more useful as you record activity over several weeks. A lower task count does not automatically mean lower energy or less progress.</p>`;
+  renderWeeklyRecord();renderRetentionNotice();
+}
+function renderWeeklyRecord(){
+ const host=document.getElementById('weeklyRecordPreview');if(!host)return;
+ const data=safePlannerData(),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ const focus=JSON.parse(localStorage.getItem('rythemWeeklyFocus')||'[]').filter(Boolean);
+ const wins=JSON.parse(localStorage.getItem('rythemWinVault')||'[]').filter(e=>withinSevenDays(e.isoDate||e.date));
+ const ideas=JSON.parse(localStorage.getItem('rythemIdeas')||'[]');
+ const weekTasks=data;
+ let html='<div class="weekly-report"><h3>Rythem · Weekly Record</h3><h4>This week’s focus</h4><ul>'+focus.map(x=>'<li>'+escapePlannerText(x)+'</li>').join('')+'</ul>';
+ days.forEach(day=>{const entries=weekTasks.filter(x=>x.day===day);html+='<h4>'+day+'</h4><ul>'+ (entries.length?entries.map(x=>'<li style="'+(x.done?'text-decoration:line-through;opacity:.65':'')+'">'+escapePlannerText(x.name)+' — '+(x.category||'')+' · '+(x.done?'Completed':'To do')+'</li>').join(''):'<li>No tasks planned</li>')+'</ul>';});
+ html+='<h4>My Wins</h4><ul>'+wins.flatMap(w=>(w.wins||[])).map(x=>'<li>'+escapePlannerText(x)+'</li>').join('')+'</ul><h4>Ideas and their journey</h4><ul>'+ideas.map(i=>'<li>'+escapePlannerText(i.text)+' — '+escapePlannerText(i.stage||'Captured')+'</li>').join('')+'</ul></div>';
+ host.innerHTML=html;
+}
+function withinSevenDays(value){if(!value)return false;const d=new Date(value);return !isNaN(d)&&d.getTime()>=Date.now()-7*86400000;}
+function renderRetentionNotice(){const el=document.getElementById('retentionNotice');if(!el)return;el.textContent='Detailed completion and energy records are kept for a rolling four weeks. Ideas and your current wishlist remain until you choose to remove them. Export a weekly record before clearing older detail.';}
+function pruneFourWeekRecords(){const cutoff=Date.now()-28*86400000;const data=safePlannerData().filter(x=>!x.completedAt||new Date(x.completedAt).getTime()>=cutoff||!x.done);savePlannerData(data);}
+
+async function enableNativeNotifications() {
+  if (!isNativeLocalNotificationsAvailable()) {
+    alert("Native notifications are available when Rythem is running in its Android app.");
+    return;
+  }
+  const granted = await requestNativeNotifPermission();
+  if (!granted) {
+    alert("Notifications have not been enabled. Please check Rythem's notification permission in your device settings.");
+    return;
+  }
+  for (const task of tasks) await scheduleNativeForTask(task);
+  const plannerItems=safePlannerData();
+  for (const item of plannerItems) if(!item.done && item.time && item.time!=='Anytime' && item.schedule && item.schedule[0] && !(item.schedule[0].nativeIds||[]).length) await scheduleNativeNotificationsForSlot(item,item.schedule[0]);
+  savePlannerData(plannerItems);
+  alert("Notification permission checked. Your upcoming task reminders have been scheduled where possible.");
+}
+
+
+// =============================================
+// RYTHEM: NAVIGATION + DAILY SUPPORT FEATURES
+// =============================================
+
+const POSTIT_COLORS = [
+  {name:'Yellow',value:'#fff7bd'}, {name:'Mint green',value:'#bfe5c5'},
+  {name:'Sky blue',value:'#bfe4f7'}, {name:'Soft pink',value:'#ffd0d5'},
+  {name:'Lavender',value:'#d9c5ef'}
+];
+const POSTIT_STORAGE_KEY='rythemPostIts';
+const POSTIT_ACTIVE_KEY='rythemActivePostit';
+function readActivePostit(){
+  const n=Number(localStorage.getItem(POSTIT_ACTIVE_KEY)||0);
+  return Number.isInteger(n)&&n>=0&&n<5?n:0;
+}
+let activePostitIndex=readActivePostit();
+function getPostIts(){
+  let saved=[];
+  try{const raw=JSON.parse(localStorage.getItem(POSTIT_STORAGE_KEY)||'null');if(Array.isArray(raw))saved=raw;}catch(e){}
+  return Array.from({length:5},(_,i)=>({text:typeof saved[i]?.text==='string'?saved[i].text:'',color:POSTIT_COLORS[i].value}));
+}
+function savePostIts(notes){localStorage.setItem(POSTIT_STORAGE_KEY,JSON.stringify(notes));}
+function safePostitHtml(value){
+  const escaped=escapePlannerText(value||'');
+  return escaped.replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/g,url=>{const clean=url.replace(/[),.!?;]+$/,'');const tail=url.slice(clean.length);const href=/^https?:/i.test(clean)?clean:'https://'+clean;return '<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+clean+'</a>'+tail;}).replace(/\n/g,'<br>');
+}
+function updatePostitHome(note){
+  const home=document.getElementById('homePostitCard'),homeText=document.getElementById('homePostitPreview'),homeTitle=document.getElementById('homePostitTitle');
+  if(!home||!homeText||!homeTitle)return;
+  home.style.background=POSTIT_COLORS[activePostitIndex].value;
+  homeTitle.textContent='Your Post-it · '+(activePostitIndex+1);
+  homeText.innerHTML=note.text.trim()?safePostitHtml(note.text):'<span class="postit-note-empty">A little reminder for the things you want to keep in front of you.</span>';
+}
+function renderPostIts(){
+  const notes=getPostIts(),note=notes[activePostitIndex];
+  const tabs=document.getElementById('postitTabs');
+  if(tabs){
+    tabs.querySelectorAll('button[data-postit-page]').forEach((b)=>{
+      const i=Number(b.dataset.postitPage);
+      b.style.background=POSTIT_COLORS[i].value;
+      b.classList.toggle('active',i===activePostitIndex);
+      b.setAttribute('aria-selected',String(i===activePostitIndex));
+      b.setAttribute('aria-label','Post-it page '+(i+1)+', '+POSTIT_COLORS[i].name);
+      if(!b.dataset.postitBound){b.dataset.postitBound='1';b.addEventListener('click',()=>selectPostitPage(Number(b.dataset.postitPage)));}
+    });
+  }
+  const field=document.getElementById('postitText');if(field&&field.value!==note.text)field.value=note.text;
+  const label=document.getElementById('postitCurrentLabel');if(label)label.textContent='Page '+(activePostitIndex+1);
+  const pad=document.getElementById('postitEditorCard');if(pad)pad.style.background=POSTIT_COLORS[activePostitIndex].value;
+  renderPostitLinks(note);
+  updatePostitHome(note);
+}
+function renderPostitLinks(note){
+  const bar=document.getElementById('postitLinksBar');if(!bar)return;
+  bar.innerHTML='';
+  const urls=(note.text.match(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/g)||[]);
+  if(!urls.length){bar.style.display='none';return;}
+  urls.forEach(raw=>{const clean=raw.replace(/[),.!?;]+$/,'');const href=/^https?:/i.test(clean)?clean:'https://'+clean;const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=clean;bar.appendChild(a);});
+  bar.style.display='flex';
+}
+function selectPostitPage(index){
+  if(!Number.isInteger(index)||index<0||index>4)return;
+  const field=document.getElementById('postitText');
+  if(field){const notes=getPostIts();notes[activePostitIndex].text=field.value;savePostIts(notes);}
+  activePostitIndex=index;localStorage.setItem(POSTIT_ACTIVE_KEY,String(index));renderPostIts();
+}
+function openPostIts(){const button=document.querySelector('.main-navigation button[data-view="postitsView"]');showView('postitsView',button);renderPostIts();}
+function initPostIts(){
+  const field=document.getElementById('postitText');
+  if(field&&!field.dataset.postitBound){field.dataset.postitBound='1';field.addEventListener('input',()=>{const notes=getPostIts();notes[activePostitIndex].text=field.value;savePostIts(notes);updatePostitHome(notes[activePostitIndex]);});}
+  const home=document.getElementById('homePostitCard');
+  if(home&&!home.dataset.postitHomeBound){
+    home.dataset.postitHomeBound='1';
+    home.addEventListener('click',(event)=>{if(event.target.closest('a,button'))return;openPostIts();});
+    home.addEventListener('keydown',(event)=>{if((event.key==='Enter'||event.key===' ')&&!event.target.closest('a,button')){event.preventDefault();openPostIts();}});
+  }
+  renderPostIts();
+}
+
+function showView(viewId, button) {
+  document.querySelectorAll(".view-section").forEach(section => section.classList.remove("active"));
+  const view = document.getElementById(viewId);
+  if (view) view.classList.add("active");
+  document.querySelectorAll(".main-navigation button").forEach(item => item.classList.remove("active"));
+  if (button) button.classList.add("active");
+  if (viewId === "calendarView") renderCalendar();
+  if (viewId === "reflectView") renderReflection();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function saveSpark() {
+  const input = document.getElementById("sparkInput");
+  const value = input.value.trim();
+  if (!value) return;
+  localStorage.setItem("rythemDailySpark", value);
+  document.getElementById("sparkDisplay").textContent = "Today's tiny beginning: " + value;
+  input.value = "";
+}
+function loadSpark() {
+  const value = localStorage.getItem("rythemDailySpark");
+  if (value) document.getElementById("sparkDisplay").textContent = "Today's tiny beginning: " + value;
+}
+
+function saveWeeklyFocus() {
+  const focus = ["weeklyFocus1","weeklyFocus2","weeklyFocus3"].map(id => document.getElementById(id).value);
+  localStorage.setItem("rythemWeeklyFocus", JSON.stringify(focus));
+  renderCalendar();
+}
+function loadWeeklyFocus() {
+  const focus = JSON.parse(localStorage.getItem("rythemWeeklyFocus") || "[]");
+  ["weeklyFocus1","weeklyFocus2","weeklyFocus3"].forEach((id,index) => {
+    document.getElementById(id).value = focus[index] || "";
+  });
+}
+
+function saveMicroSteps() {
+  const ids = ["workStep1","workStep2","workStep3","lifeStep1","lifeStep2","lifeStep3"];
+  const data = {};
+  ids.forEach(id => data[id] = document.getElementById(id).value);
+  localStorage.setItem("rythemMicroSteps", JSON.stringify(data));
+}
+function loadMicroSteps() {
+  const data = JSON.parse(localStorage.getItem("rythemMicroSteps") || "{}");
+  Object.keys(data).forEach(id => {
+    const input = document.getElementById(id);
+    if (input) input.value = data[id] || "";
+  });
+}
+
+function addIdea() {
+  const input = document.getElementById("ideaInput");
+  const value = input.value.trim();
+  if (!value) return;
+  const ideas = JSON.parse(localStorage.getItem("rythemIdeas") || "[]");
+  ideas.push({ id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), text:value, date:new Date().toLocaleDateString(), stage:"Captured" });
+  localStorage.setItem("rythemIdeas", JSON.stringify(ideas));
+  input.value = "";
+  renderIdeas();
+  renderReflection();
+}
+function renderIdeas() {
+  const container = document.getElementById("ideaList");
+  if (!container) return;
+  const ideas = JSON.parse(localStorage.getItem("rythemIdeas") || "[]");
+  container.innerHTML = "";
+  ideas.forEach((idea,index) => {
+    const card = document.createElement("div");
+    card.className = "idea-entry";
+    const content = document.createElement("p");
+    content.textContent = idea.text;
+    const date = document.createElement("small");
+    date.className = "secondary-note";
+    date.textContent = idea.date || "";
+    const stage=document.createElement('select');
+    ['Captured','Exploring','Developing','Taking shape','Brought to life'].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;stage.appendChild(option);});
+    stage.value=idea.stage||'Captured';stage.addEventListener('change',()=>{idea.stage=stage.value;localStorage.setItem('rythemIdeas',JSON.stringify(ideas));renderReflection();});
+    const stageLabel=document.createElement('div');stageLabel.className='idea-stage';stageLabel.textContent='Idea journey';
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => {
+      ideas.splice(index,1);
+      localStorage.setItem("rythemIdeas", JSON.stringify(ideas));
+      renderIdeas();
+    });
+    card.append(content,date,stageLabel,stage,remove);
+    container.appendChild(card);
+  });
+}
+
+function saveWins() {
+  const wins = ["win1","win2","win3"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  if (!wins.length) return;
+  const vault = JSON.parse(localStorage.getItem("rythemWinVault") || "[]");
+  vault.push({ date:new Date().toLocaleDateString(), isoDate:new Date().toISOString(), wins });
+  localStorage.setItem("rythemWinVault", JSON.stringify(vault));
+  ["win1","win2","win3"].forEach(id => document.getElementById(id).value = "");
+  renderWins();
+  renderReflection();
+}
+function renderWins() {
+  const container = document.getElementById("winDisplay");
+  if (!container) return;
+  const vault = JSON.parse(localStorage.getItem("rythemWinVault") || "[]");
+  container.innerHTML = "<h3>Your Win Vault</h3>";
+  vault.slice().reverse().forEach(entry => {
+    const card = document.createElement("div");
+    card.className = "idea-entry";
+    const date = document.createElement("strong");
+    date.textContent = entry.date || "";
+    card.appendChild(date);
+    (entry.wins || []).forEach(win => {
+      const p = document.createElement("p");
+      p.textContent = "♡ " + win;
+      card.appendChild(p);
+    });
+    container.appendChild(card);
+  });
+}
+
+const DAILY_WHISPERS=[
+"You don't have to see the whole path to take the next step.","Small beginnings are still beginnings.","Your pace is allowed to change.","Something meaningful can grow from the smallest action.","Rest is not the opposite of progress.","You are allowed to begin again, as many times as you need.","A little progress is still a reason to feel proud.","You don't need to earn your rest.","Give your attention to what matters, not everything that calls for it.","There is room for both ambition and gentleness.","The things you nurture quietly can become your greatest creations.","You are not behind. You are living your own journey.","One thoughtful step can change the direction of a day.","Your ideas deserve space to breathe.","Not every seed grows at the same time.","You can do less and still move forward.","Let today be shaped by what you have, not what you wish you had.","Your effort counts, even when the result is not yet visible.","There is wisdom in knowing when to pause.","You are building something, even on the quieter days.","Make space for the things that make you feel alive.","You don't need a perfect plan to make a meaningful start.","Notice how far you've travelled, not only how far remains.","Your worth does not rise and fall with your productivity.","An idea becomes possible when you give it a little attention.","Let your next step be small enough to begin.","You can change direction without abandoning your journey.","There is strength in returning to what matters.","Celebrate the quiet victories, too.","You are allowed to grow in ways that cannot be measured."
+];
+function loadDailyWhisper(){
+ const key='rythemWhisperRotation';let state;try{state=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ const today=new Date().toISOString().slice(0,10);
+ if(!state||!Array.isArray(state.order)||state.order.length!==30){state={order:Array.from({length:30},(_,i)=>i).sort(()=>Math.random()-.5),index:0,lastDate:''};}
+ if(state.lastDate!==today){if(state.index>=30){state.order.sort(()=>Math.random()-.5);state.index=0;}const quote=DAILY_WHISPERS[state.order[state.index]];document.getElementById('dailyWhisper').textContent=quote;state.index++;state.lastDate=today;localStorage.setItem(key,JSON.stringify(state));}
+ else {const i=state.order[Math.max(0,state.index-1)];document.getElementById('dailyWhisper').textContent=DAILY_WHISPERS[i]||DAILY_WHISPERS[0];}
+}
+
+function loadRythemFeatures() {
+  loadDailyWhisper();
+  pruneFourWeekRecords();
+  loadSpark();
+  initPostIts();
+  loadWeeklyFocus();
+  loadMicroSteps();
+  renderPlannerTasks();
+  renderIdeas();
+  renderWins();
+}
+
+window.showView=showView;window.openPostIts=openPostIts;window.selectPostitPage=selectPostitPage;
+
+// The original scheduler script runs after the page markup, so initialise safely here.
+loadTasks();
+loadRythemFeatures();
+renderTasks();
+renderCalendar();
+renderReflection();
+
+</script>
+
+<style>
+/* 4 Projects + CEO Hour Border Styles & Caps */
+.proj-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#fffdf9;border:1px solid #e5d8cf;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:12.5px}
+.proj-pill{padding:4px 9px;border-radius:8px;background:#fbf7f1;cursor:pointer;font-weight:600;color:#403b3a}
+.proj-pill.locked{opacity:.65;background:#f3eef5}
+.proj-box-1{border:2px solid #6b5e5c !important}
+.proj-box-2{border:2.5px dotted #6b5e5c !important}
+.proj-box-3{border:2.5px dashed #6b5e5c !important}
+.proj-box-4{border:3.5px double #6b5e5c !important}
+.proj-box-5{border:2.5px dashed #806b70 !important;outline:1px dotted #806b70;outline-offset:2px;position:relative}
+.proj-box-5::after{content:"✦";position:absolute;top:4px;right:7px;font-size:11px;color:#806b70}
+.proj-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.8);color:#403b3a;margin-bottom:4px}
+</style>
+
+<script>
+/* =========================================================
+   4 PROJECTS + CEO HOUR (EXACT SAVEPLANNERDATA + BORDERS + CAPS)
+   ========================================================= */
+(function initProjectsAndCaps() {
+  const PROJ_NAMES_KEY = "rythemProjectNames";
+  const DEFAULT_NAMES = ["Rythem", "Project 2", "Project 3", "Project 4", "CEO Hour ✦"];
+  window.activeProjectIdx = 0;
+
+  function isUnlocked() {
+    return typeof window.isFounderUnlocked === "function" && window.isFounderUnlocked();
+  }
+
+  window.getProjectNames = function() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROJ_NAMES_KEY) || "null");
+      return Array.isArray(saved) && saved.length === 5 ? saved : [...DEFAULT_NAMES];
+    } catch {
+      return [...DEFAULT_NAMES];
+    }
+  };
+
+  window.handleProjectPillClick = function(idx) {
+    if (idx > 0 && !isUnlocked()) {
+      if (typeof window.openFounderModal === "function") {
+        window.openFounderModal("Project 1 is free. Unlock Projects 2 to 4 and your protected CEO Hour with full access.");
+      }
+      return;
+    }
+    window.activeProjectIdx = idx;
+  
+  // One-click .ics calendar export so any scheduled micro-step drops cleanly into Google / Apple / Outlook Calendar
+  window.downloadTaskICS = function(title, dayName, timeStr, projName) {
+    const daysMap = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
+    const now = new Date();
+    const targetDay = daysMap[dayName] !== undefined ? daysMap[dayName] : now.getDay();
+    const diff = (targetDay - now.getDay() + 7) % 7;
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+    const [hh, mm] = (timeStr && timeStr.includes(":")) ? timeStr.split(":").map(Number) : [9, 0];
+    const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh || 9, mm || 0);
+    const end = new Date(start.getTime() + 30 * 60000);
+    const fmt = dt => dt.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Rythem Hub//Calm Planner//EN",
+      "BEGIN:VEVENT",
+      "UID:" + Date.now() + "@rythemhub",
+      "DTSTAMP:" + fmt(new Date()),
+      "DTSTART:" + fmt(start),
+      "DTEND:" + fmt(end),
+      "SUMMARY:" + (projName ? "[" + projName + "] " : "") + title,
+      "DESCRIPTION:A gentle micro-step planned inside Rythem Hub.",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rythem-step.ics";
+    a.click();
+  };
+
+  injectProjectControls();
+  };
+
+  window.renameActiveProject = function() {
+    const idx = window.activeProjectIdx || 0;
+    if (idx > 0 && !isUnlocked()) return;
+    const names = window.getProjectNames();
+    const next = prompt(`Rename ${names[idx]}:`, names[idx]);
+    if (next && next.trim()) {
+      names[idx] = next.trim().slice(0, 24);
+      localStorage.setItem(PROJ_NAMES_KEY, JSON.stringify(names));
+      injectProjectControls();
+      if (typeof renderPlannerTasks === "function") renderPlannerTasks();
+      if (typeof renderCalendar === "function") renderCalendar();
+      renderProjectTrends();
+    }
+  };
+
+  function injectProjectControls() {
+    const names = window.getProjectNames();
+    const unlocked = isUnlocked();
+    const activeIdx = (!unlocked && (window.activeProjectIdx || 0) > 0) ? 0 : (window.activeProjectIdx || 0);
+    window.activeProjectIdx = activeIdx;
+
+    const form = document.querySelector(".planner-form") || document.getElementById("taskForm") || document.querySelector("form");
+    const targetHost = form ? form.parentElement : (document.querySelector(".app-container") || document.body);
+    if (targetHost && !document.getElementById("projectLegendBar")) {
+      const bar = document.createElement("div");
+      bar.id = "projectLegendBar";
+      bar.className = "proj-bar";
+      targetHost.insertBefore(bar, targetHost.firstChild);
+    }
+
+    const bar = document.getElementById("projectLegendBar");
+    if (bar) {
+      const borderLabels = ["Solid line · Free", "Dotted line", "Dashed line", "Double frame", "Star frame"];
+      const opts = names.map((n, i) => {
+        const locked = i > 0 && !unlocked;
+        return `<option value="${i}" ${i === activeIdx ? "selected" : ""}>${n}${locked ? " 🔒" : ""} (${borderLabels[i]})</option>`;
+      }).join("");
+      bar.innerHTML = `<label for="activeProjectDropdown" style="font-weight:700;color:#26334a;margin:0">Active Project:</label>` +
+        `<select id="activeProjectDropdown" onchange="handleProjectPillClick(Number(this.value)); this.value=String(window.activeProjectIdx||0);" style="flex:1;min-width:170px;padding:7px 10px;font-size:13px">${opts}</select>` +
+        `<button type="button" onclick="renameActiveProject()" style="padding:6px 12px;font-size:12px;margin-left:auto;">✎ Rename</button>`;
+    }
+  }
+
+  // Wrap savePlannerData so EVERY new planner item gets the active project + obeys no-double-book & 1-per-tier caps
+  const origSavePlannerData = window.savePlannerData;
+  if (typeof origSavePlannerData === "function") {
+    window.savePlannerData = function(data) {
+      if (Array.isArray(data)) {
+        const oldList = typeof safePlannerData === "function" ? safePlannerData() : [];
+        const oldIds = new Set(oldList.map(x => String(x.id)));
+        const newlyAdded = data.filter(x => !oldIds.has(String(x.id)));
+
+        if (newlyAdded.length > 0) {
+          const names = window.getProjectNames();
+          const chosenProj = String((window.activeProjectIdx || 0) + 1);
+          const approved = [...oldList];
+          let blockedMsg = "";
+
+          for (const item of newlyAdded) {
+            if (!item.project) item.project = chosenProj;
+            const projNum = String(item.project);
+            const dayVal = item.day || "";
+            const timeVal = item.time || "";
+            const isPriority = item.type === "priority";
+            const isPersonal = String(item.category || "").toLowerCase() === "personal";
+            const prioVal = String(item.priority || "").toLowerCase();
+
+            if (dayVal && isPriority) {
+              const dayItems = approved.filter(x => x.day === dayVal && x.type === "priority");
+
+              // 1. Block double-booking same day + time (unless Anytime)
+              if (timeVal && timeVal !== "Anytime") {
+                const clash = dayItems.find(x => x.time === timeVal);
+                if (clash) {
+                  blockedMsg = `Time slot ${timeVal} on ${dayVal} already holds "${clash.name || clash.title || "a step"}". One gentle thing at a time—pick another open time.`;
+                  continue;
+                }
+              }
+
+              // 2. Enforce 1 ASAP, 1 When you can, 1 When everything else is done
+              const groupItems = isPersonal
+                ? dayItems.filter(x => String(x.category || "").toLowerCase() === "personal")
+                : dayItems.filter(x => String(x.category || "").toLowerCase() !== "personal" && String(x.project || "1") === projNum);
+
+              if (groupItems.length >= 3) {
+                blockedMsg = isPersonal
+                  ? `You already have all 3 Personal micro-steps planned for ${dayVal}.`
+                  : `${names[Number(projNum) - 1]} already has all 3 micro-steps planned for ${dayVal}.`;
+                continue;
+              }
+
+              if (prioVal) {
+                const sameTier = groupItems.find(x => String(x.priority || "").toLowerCase() === prioVal);
+                if (sameTier) {
+                  const tierLabel = prioVal === "asap" ? "ASAP" : (prioVal === "when" ? "When you can" : "When everything else is done");
+                  blockedMsg = isPersonal
+                    ? `You already have a Personal "${tierLabel}" step on ${dayVal}.`
+                    : `${names[Number(projNum) - 1]} already has a "${tierLabel}" step on ${dayVal}.`;
+                  continue;
+                }
+              }
+            }
+            approved.push(item);
+          }
+
+          if (blockedMsg) alert(blockedMsg);
+          data = approved;
+        }
+      }
+      return origSavePlannerData(data);
+    };
+  }
+
+  // Wrap calendarTaskNode so every calendar & planner box renders its exact project name + border style
+  const origCalendarTaskNode = window.calendarTaskNode;
+  if (typeof origCalendarTaskNode === "function") {
+    window.calendarTaskNode = function(item) {
+      const node = origCalendarTaskNode(item);
+      const names = window.getProjectNames();
+      const p = (item && item.project) ? String(item.project) : "1";
+      node.classList.add(`proj-box-${p}`);
+      if (item && item.time && item.time !== "Anytime") { const calBtn = document.createElement("button"); calBtn.type = "button"; calBtn.textContent = "+ Cal"; calBtn.title = "Add to Google or Apple Calendar"; calBtn.style.cssText = "padding:1px 5px;font-size:9.5px;margin-left:4px;background:rgba(255,255,255,.85);color:#26334a;border-radius:4px;float:right;"; calBtn.onclick = (e) => { e.stopPropagation(); window.downloadTaskICS(item.name || item.title || "Rythem Step", item.day, item.time, names[Number(p) - 1]); }; node.appendChild(calBtn); }
+      const tag = document.createElement("div");
+      tag.className = "proj-tag";
+      tag.textContent = names[Number(p) - 1] || `Project ${p}`;
+      node.insertBefore(tag, node.firstChild);
+      return node;
+    };
+  }
+
+  // Also decorate Home planner task cards with their project tag + border
+  function decorateHomePlannerTasks() {
+    if (typeof safePlannerData !== "function") return;
+    const planned = safePlannerData();
+    const names = window.getProjectNames();
+    document.querySelectorAll(".planner-task").forEach(el => {
+      const text = (el.textContent || "").trim();
+      const match = planned.find(x => (x.name || x.title) && text.includes((x.name || x.title).trim()));
+      const p = (match && match.project) ? String(match.project) : "1";
+      el.classList.remove("proj-box-1", "proj-box-2", "proj-box-3", "proj-box-4", "proj-box-5");
+      el.classList.add(`proj-box-${p}`);
+      if (!el.querySelector(".proj-tag")) {
+        const tag = document.createElement("span");
+        tag.className = "proj-tag";
+        tag.style.marginRight = "6px";
+        tag.textContent = names[Number(p) - 1] || `Project ${p}`;
+        el.insertBefore(tag, el.firstChild);
+      }
+    });
+  }
+
+  function renderProjectTrends() {
+    if (!isUnlocked() || typeof safePlannerData !== "function") return;
+    const reflectCard = document.getElementById("reflection");
+    if (!reflectCard) return;
+
+    const planned = safePlannerData();
+    if (!planned.length) return;
+    const names = window.getProjectNames();
+
+    const stats = [1, 2, 3, 4, 5].map(num => {
+      const pItems = planned.filter(x => String(x.project || "1") === String(num));
+      const done = pItems.filter(x => x.done).length;
+      const open = pItems.filter(x => !x.done).length;
+      return { num, name: names[num - 1], total: pItems.length, done, open };
+    }).filter(s => s.total > 0);
+
+    if (!stats.length) return;
+
+    const topDone = [...stats].sort((a, b) => b.done - a.done)[0];
+    const topOpen = [...stats].sort((a, b) => b.open - a.open)[0];
+    const ceoStat = stats.find(s => s.num === 5);
+
+    let insight = "";
+    if (topDone && topDone.done > 0) {
+      insight += `Over the last four weeks, your strongest momentum has been on <strong>${topDone.name}</strong> (${topDone.done} completed step${topDone.done === 1 ? "" : "s"}). `;
+    }
+    if (topOpen && topOpen.open >= 2 && topOpen.num !== topDone.num) {
+      insight += `You have left more steps open or skipped on <strong>${topOpen.name}</strong> (${topOpen.open} open) than on your other projects. That is a gentle signal to break ${topOpen.name} into smaller two minute steps or give it a guilt free pause. `;
+    }
+    if (!ceoStat || ceoStat.done === 0) {
+      insight += `Your <strong>${names[4]}</strong> slot has been quiet lately—consider booking one gentle strategy block this week.`;
+    }
+
+    let box = document.getElementById("projectTrendsBox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "projectTrendsBox";
+      box.style.cssText = "background:#fbf7f1;border:1px solid #e5d8cf;border-radius:14px;padding:16px 18px;margin-top:14px;font-size:14px;line-height:1.65;color:#403b3a;";
+      reflectCard.appendChild(box);
+    }
+
+    const pills = stats.map(s =>
+      `<span class="proj-pill proj-box-${s.num}" style="cursor:default">${s.name}: ${s.done} done · ${s.open} open</span>`
+    ).join(" ");
+
+    box.innerHTML = `
+      <div style="font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#806b70;margin-bottom:6px;">
+        Four Week Project Balance
+      </div>
+      <p style="margin:0 0 10px;">${insight || "Keep logging gentle steps across your projects to see your natural energy patterns emerge."}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">${pills}</div>
+    `;
+  }
+
+  const origRenderPlannerTasks = window.renderPlannerTasks;
+  window.renderPlannerTasks = function() {
+    if (typeof origRenderPlannerTasks === "function") origRenderPlannerTasks();
+    decorateHomePlannerTasks();
+  };
+
+  const origRenderReflectionForProjects = window.renderReflection;
+  window.renderReflection = function() {
+    if (typeof origRenderReflectionForProjects === "function") origRenderReflectionForProjects();
+    renderProjectTrends();
+  };
+
+  injectProjectControls();
+  decorateHomePlannerTasks();
+  renderProjectTrends();
+})();
+</script>
+
+
+</body>
+</html>
