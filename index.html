@@ -2039,5 +2039,19 @@ renderReflection();
   setInterval(checkTwiceDailyWindow, 60000);
 })();
 </script>
+<script data-goatcounter="https://rythemhub.goatcounter.com/count" async src="zgo.at"></script>
+<script>
+document.addEventListener("click", function(e) {
+  var el = e.target.closest("button, summary");
+  if (!el || !window.goatcounter || !window.goatcounter.count) return;
+  var label = (el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!label) return;
+  window.goatcounter.count({
+    path: "/app-click/" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    title: "App: " + label,
+    event: true
+  });
+});
+</script>
 </body>
 </html>
