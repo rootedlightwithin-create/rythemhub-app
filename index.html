@@ -137,7 +137,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ded5d0;border-ra
 @keyframes glow{from{box-shadow:0 0 4px rgba(255,255,255,.2)}to{box-shadow:0 0 18px rgba(255,255,255,.9)}}
 @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 6px rgba(255,255,255,.2)}50%{transform:scale(1.03);box-shadow:0 0 20px rgba(255,255,255,.8)}}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
-#flowMode{position:fixed;inset:0;z-index:5000;display:none;flex-direction:column;justify-content:center;align-items:center;gap:16px;color:#4b3b3f;background:radial-gradient(circle at center,var(--flow-color,#f9e0d9),#fdf6f0 70%);backdrop-filter:blur(4px);animation:breathe 8s ease-in-out infinite}
+#flowMode{position:fixed;inset:0;z-index:5000;display:none;flex-direction:column;justify-content:center;align-items:center;gap:16px;color:#4b3b3f;background:radial-gradient(circle at center,var(--flow-color,#f7e8d8),#fdf6f0 70%);backdrop-filter:blur(4px);animation:breathe 8s ease-in-out infinite}
 #flowModeInner{background:rgba(255,255,255,.7);padding:24px;border-radius:18px;box-shadow:var(--shadow);text-align:center;max-width:360px;width:calc(100% - 40px)}
 #flowMode h2{margin-top:0;margin-bottom:10px}
 #flowTimerDisplay{font-size:1.8rem;font-weight:bold;margin-top:10px;letter-spacing:1px}
@@ -148,6 +148,48 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ded5d0;border-ra
 .idea-entry{background:#fff;padding:13px;border-radius:10px;margin:10px 0;box-shadow:var(--shadow)}.idea-stage{font-size:12px;color:#66527c;font-weight:bold}.energy-choice{display:block;width:100%;margin:8px 0;padding:12px;text-align:left;background:#f7f3f8;color:#403b3a;border:1px solid #ddd}.trend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trend-card{background:#fff;padding:12px;border:1px solid #e8e0ed;border-radius:10px}.weekly-report{background:#fff;padding:18px;border-radius:12px}.task-priority-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:10px 0}.priority-chip{padding:5px 9px;border-radius:7px;border:1px solid}.asap-chip{background:#f4edfb;border-color:#9566c5}.when-chip{background:#edf6ef;border-color:#57966c}.later-chip{background:#edf3fb;border-color:#5989c6}.wishlist-chip{background:#fff7e9;border-color:#d2a45d}
 @media(max-width:600px){.micro-step-grid{grid-template-columns:1fr}.calendar{gap:2px}.day-column{padding:3px;min-height:90px}.day-header{font-size:10px}.calendar-task{font-size:9px;padding:3px}.task-item{align-items:flex-start;flex-direction:column}.task-buttons{justify-content:flex-start}.spark-input-row{flex-direction:column}}
 @media print{body{background:#fff;padding:0}.rythem-header,.main-navigation,.view-section:not(#reflectView),#reflectView>h2,#reflectView>.view-intro,#reflectView>.content-card:first-of-type,.task-form,.task-buttons,#flowMode,#completionModal,.notification,audio,#topActions,button{display:none!important}.app-container{max-width:none;padding:0}.view-section{display:none!important}#reflectView{display:block!important}#reflectView>.content-card:last-child{display:block!important;box-shadow:none;border:0}#weeklyRecordPreview{display:block!important}.weekly-report{display:block!important;border:0}.weekly-report li{margin:4px 0}.calendar{page-break-inside:avoid}.content-card{box-shadow:none;break-inside:avoid}}
+.whisper-card,.spark-card{display:none!important}
+@keyframes rythemFloatIn{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}@keyframes rythemFloatOut{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-24px)}}
+
+/* Rythem Website Palette Harmonisation */
+.weekly-focus-card, .focus-calendar {
+  background: #eee7f5 !important;
+  border: 1.5px solid #dfd4eb !important;
+  border-radius: 20px !important;
+  color: #26334a !important;
+}
+#microStepsDrawer {
+  background: #e7efe7 !important;
+  border: 1.5px solid #cfe0cf !important;
+}
+#microStepsDrawer summary span:first-child {
+  color: #26334a !important;
+}
+.topbar, header {
+  border-bottom-color: #ded5c8 !important;
+}
+/* Primary action buttons inside forms/cards match website navy, leaving Post-it tabs & bottom nav untouched */
+#homeView button:not([id*="postit"]),
+#calendarView button,
+#reflectionView button,
+#ideasView button,
+#wishesView button,
+#affirmationsView button {
+  background: #26334a !important;
+  color: #ffffff !important;
+  border: 1.5px solid #26334a !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+.bottom-nav, nav.bottom-bar {
+  background: rgba(255, 253, 249, 0.96) !important;
+  border-top: 1.5px solid #ded5c8 !important;
+}
+.bottom-nav button.active, nav.bottom-bar button.active {
+  background: #f7e8d8 !important;
+  color: #26334a !important;
+}
+
 </style>
 
 <style>
@@ -194,7 +236,7 @@ h1, h2, h3, .view-title {
   color: #26334a !important;
   letter-spacing: -0.03em !important;
 }
-.card:not([style*="background"]):not(.postit-pad):not(.postit-sheet), .task-item, #reflection, .focus-calendar, .day-column {
+.card:not([style*="background"]):not(.postit-pad):not(.postit-sheet), .task-item, #reflection, .day-column {
   background: #fffdf9 !important;
   border: 1.5px solid #ded5c8 !important;
   border-radius: 20px !important;
@@ -214,12 +256,55 @@ input, select, textarea {
 }
 </style>
 
+<style id="rythemPaletteMatch">
+body {
+  background: #f6efe3 !important;
+  color: #26334a !important;
+}
+.weekly-focus-card, .focus-calendar {
+  background: #eee7f5 !important;
+  border: 1.5px solid #dfd4eb !important;
+  border-radius: 20px !important;
+  color: #26334a !important;
+}
+#microStepsDrawer {
+  background: #e7efe7 !important;
+  border: 1.5px solid #cfe0cf !important;
+}
+#homeView button:not([id*="postit"]),
+#calendarView button,
+#reflectionView button,
+#ideasView button,
+#wishesView button,
+#affirmationsView button,
+#flowView button {
+  background: #26334a !important;
+  color: #ffffff !important;
+  border: 1.5px solid #26334a !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+.bottom-nav, nav.bottom-bar, .nav-bar {
+  background: rgba(255, 253, 249, 0.96) !important;
+  border-top: 1.5px solid #ded5c8 !important;
+}
+.bottom-nav button.active, nav.bottom-bar button.active, .nav-bar button.active {
+  background: #f7e8d8 !important;
+  color: #26334a !important;
+}
+</style>
 </head>
 
 <body>
+<div style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:8px 12px;background:#26334a;color:#ffffff;font-weight:700">From Cloud to Ground · Your Daily Rhythm Sanctuary</div>
 <header class="rythem-header">
-  <h1 class="rythem-logo">Rythem</h1>
-  <p class="rythem-tagline">Find your rhythm. Build at your pace.</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px 6px;border-bottom:1px solid #ded5c8;margin-bottom:12px">
+      <div>
+        <div style="font-weight:900;letter-spacing:-.08em;font-size:1.95rem;line-height:1;color:#26334a">rythem<span style="color:#d47b39">.</span></div>
+        <div style="font-size:.82rem;color:#586375;margin-top:3px">Find your rhythm. Build at your pace.</div>
+      </div>
+      <a href="https://railway.app" style="text-decoration:none;background:#fffdf9;color:#26334a;border:1.5px solid #26334a;padding:7px 13px;border-radius:999px;font-size:.8rem;font-weight:800">← Rythem Hub</a>
+    </div>
 </header>
 
 <main class="app-container">
@@ -256,7 +341,12 @@ input, select, textarea {
       </details>
     </div>
 
-    <div class="micro-step-heading">
+    <details id="microStepsDrawer" style="background:#fffdf9;border:1.5px solid #ded5c8;border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:0 8px 20px rgba(38,51,74,.04)">
+        <summary style="cursor:pointer;font-weight:800;font-size:1rem;color:#26334a;list-style:none;display:flex;justify-content:space-between;align-items:center">
+          <span>✦ Today’s 3 Micro-Steps</span>
+          <span style="font-size:.82rem;color:#586375">Tap to open ▾</span>
+        </summary>
+        <div style="margin-top:12px"><div class="micro-step-heading">
       <h2>Your 3 + 3 Micro-Steps</h2>
       <p>Plan a small number of meaningful steps for each day. Add more whenever you need.</p>
     </div>
@@ -275,10 +365,11 @@ input, select, textarea {
         <button class="wide" id="addPlannerTask" type="button" onclick="addPlannerTask()">Add to my week</button>
       </div>
       <div class="task-priority-legend"><span class="priority-chip asap-chip">Purple · ASAP</span><span class="priority-chip when-chip">Green · When you can</span><span class="priority-chip later-chip">Blue · When everything else is done</span><span class="priority-chip wishlist-chip">Amber · Wishlist</span></div><p class="secondary-note">Choose a day now or change it later. Personal and Work tasks use related shades within the same priority colour.</p><button type="button" onclick="enableNativeNotifications()">Enable task reminders</button><button type="button" id="reopenFlowButton" onclick="reopenFlowMode()" style="display:none">Re-open Flow State</button>
-      <div id="plannerTaskList"></div>
+      <div id="plannerTaskList"></div></div>
+      </details>
     </div>
 
-    <p class="secondary-note">All new tasks are managed in one place above. Previously saved scheduled tasks are preserved and remain available in your calendar.</p>
+    
   </section>
 
   <section id="calendarView" class="view-section">
@@ -320,7 +411,24 @@ input, select, textarea {
       <button type="button" onclick="addIdea()" style="margin-top:10px">Park This Idea</button>
       <div id="ideaList" style="margin-top:18px"></div>
     </div>
-  </section>
+      <div class="card" id="sparksAndCheckinsCard" style="box-sizing:border-box;width:100%;max-width:100%;margin:16px 0 90px;padding:18px;background:#f7e8d8 !important;border:1.5px solid #e4ceb8 !important;overflow:hidden">
+        <div style="font-size:.73rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#98613b">From Cloud to Ground · Creative Sparks</div>
+        <h3 style="margin:6px 0 8px">Spark Action of the Moment</h3>
+        <p id="sparkPromptText" style="margin:0 0 12px;font-size:.95rem">Write down one tiny idea you would love to test in 15 minutes this week, with no full plan needed.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+          <button type="button" onclick="nextSparkAndCheckin()" style="padding:9px 14px;font-size:.84rem">New Spark and Question</button>
+          <button type="button" onclick="saveSparkToWishList()" style="padding:9px 14px;font-size:.84rem;background:#fffdf9 !important;color:#26334a !important;border:1.5px solid #26334a !important">Save Spark to Ideas ✨</button>
+        </div>
+        <div style="border-top:1px dashed #d6c5b3;padding-top:14px">
+          <strong style="display:block;margin-bottom:6px">Gentle Check In Question:</strong>
+          <p id="checkinQuestionText" style="margin:0 0 10px;font-size:.93rem;color:#3d4859">What would make the next two hours feel 10% kinder on your nervous system?</p>
+          <input type="text" id="checkinQuickReply" placeholder="Write one calm sentence..." style="box-sizing:border-box;width:100%;padding:10px 14px;border-radius:14px;border:1.5px solid #cfc4b6;margin-bottom:10px;display:block">
+          <button type="button" onclick="saveQuickCheckin()" style="padding:9px 16px;font-size:.84rem">Save Check In</button>
+        </div>
+      </div>
+      </div>
+
+</section>
 
   <section id="reflectView" class="view-section">
     <h2 class="view-title">Reflection & Wins</h2>
@@ -416,7 +524,7 @@ input, select, textarea {
           <div style="display:grid;gap:8px;margin-bottom:12px">
             <a href="${MONTHLY_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#edf6ef;color:#2f5c3d;border:1.5px solid #86b995;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px">Gentle Membership · £5/month (Stop anytime) ↗</a>
             <a href="${APP_ONLY_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#fff;color:#403b3a;border:1.5px solid #806b70;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px">App Only · £19 One-Off Lifetime Unlock ↗</a>
-            <a href="${BUNDLE_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#806b70;color:#fff;text-decoration:none;padding:11px 14px;border-radius:10px;font-weight:700;font-size:14px">Founding Member Bundle · £39 Today (£79 Full) ↗</a>
+            <a href="${BUNDLE_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#806b70;color:#fff;text-decoration:none;padding:11px 14px;border-radius:10px;font-weight:700;font-size:14px">Founding Member Annual Pass · £39 Today (£79 Full) ↗</a>
           </div>
           <div class="founder-code-row">
             <input id="founderCodeInput" type="text" placeholder="Enter unlock code..." aria-label="Founding Member unlock code">
@@ -475,7 +583,7 @@ input, select, textarea {
       bar.classList.toggle("unlocked", unlocked);
       bar.innerHTML = unlocked
         ? `<span class="founder-badge">✦ Full Rythem Access Active</span><span style="color:#4a6b54;font-size:12px">All 5 Post-it pages, Flow Mode & Trends unlocked</span>`
-        : `<span class="founder-badge">Free Sanctuary · Page 1 Post-it & Daily Planner</span><button type="button" onclick="openFounderModal()" style="padding:6px 12px;font-size:12px;margin:0">Unlock Lifetime Pass ✦</button>`;
+        : `<span class="founder-badge">Free Sanctuary · Page 1 Post-it & Daily Planner</span><button type="button" onclick="openFounderModal()" style="padding:6px 12px;font-size:12px;margin:0">Annual Pass ✦</button>`;
     }
 
     const tabs = document.getElementById("postitTabs");
@@ -648,7 +756,7 @@ function startFlowModeForTask(task) {
       arrival.style.opacity = "0.6";
     }, 3000);
   }
-  flow.style.setProperty("--flow-color", task.color || "#f9e0d9");
+  flow.style.setProperty("--flow-color", task.color || "#f7e8d8");
   const audio = document.getElementById("flowAudio");
   if (audio) audio.play().catch(() => {});
   if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
@@ -1035,10 +1143,10 @@ async function scheduleNativeNotificationsForSlot(task, slot) {
     const base = nextDateForDayTime(slot.day, slot.time);
     const baseId = hashStr(task.name + '|' + slot.day + '|' + slot.time) % 1000000000;
     const notifications = [
-      { id: baseId + 1, title: `${task.name} — starts in 10 minutes`, body: task.name, schedule: { at: new Date(base.getTime() - 10 * 60 * 1000) } },
-      { id: baseId + 2, title: `${task.name} — starts in 5 minutes`,  body: task.name, schedule: { at: new Date(base.getTime() - 5 * 60 * 1000) } },
-      { id: baseId + 3, title: `${task.name} — starts in 2 minutes`,  body: task.name, schedule: { at: new Date(base.getTime() - 2 * 60 * 1000) } },
-      { id: baseId + 4, title: `${task.name} — starting now`,        body: task.name, schedule: { at: base } },
+      { id: baseId + 1, title: `${task.name} ,  starts in 10 minutes`, body: task.name, schedule: { at: new Date(base.getTime() - 10 * 60 * 1000) } },
+      { id: baseId + 2, title: `${task.name} ,  starts in 5 minutes`,  body: task.name, schedule: { at: new Date(base.getTime() - 5 * 60 * 1000) } },
+      { id: baseId + 3, title: `${task.name} ,  starts in 2 minutes`,  body: task.name, schedule: { at: new Date(base.getTime() - 2 * 60 * 1000) } },
+      { id: baseId + 4, title: `${task.name} ,  starting now`,        body: task.name, schedule: { at: base } },
     ];
 
     await ln.schedule({ notifications });
@@ -1255,8 +1363,8 @@ function renderWeeklyRecord(){
  const ideas=JSON.parse(localStorage.getItem('rythemIdeas')||'[]');
  const weekTasks=data;
  let html='<div class="weekly-report"><h3>Rythem · Weekly Record</h3><h4>This week’s focus</h4><ul>'+focus.map(x=>'<li>'+escapePlannerText(x)+'</li>').join('')+'</ul>';
- days.forEach(day=>{const entries=weekTasks.filter(x=>x.day===day);html+='<h4>'+day+'</h4><ul>'+ (entries.length?entries.map(x=>'<li style="'+(x.done?'text-decoration:line-through;opacity:.65':'')+'">'+escapePlannerText(x.name)+' — '+(x.category||'')+' · '+(x.done?'Completed':'To do')+'</li>').join(''):'<li>No tasks planned</li>')+'</ul>';});
- html+='<h4>My Wins</h4><ul>'+wins.flatMap(w=>(w.wins||[])).map(x=>'<li>'+escapePlannerText(x)+'</li>').join('')+'</ul><h4>Ideas and their journey</h4><ul>'+ideas.map(i=>'<li>'+escapePlannerText(i.text)+' — '+escapePlannerText(i.stage||'Captured')+'</li>').join('')+'</ul></div>';
+ days.forEach(day=>{const entries=weekTasks.filter(x=>x.day===day);html+='<h4>'+day+'</h4><ul>'+ (entries.length?entries.map(x=>'<li style="'+(x.done?'text-decoration:line-through;opacity:.65':'')+'">'+escapePlannerText(x.name)+' ,  '+(x.category||'')+' · '+(x.done?'Completed':'To do')+'</li>').join(''):'<li>No tasks planned</li>')+'</ul>';});
+ html+='<h4>My Wins</h4><ul>'+wins.flatMap(w=>(w.wins||[])).map(x=>'<li>'+escapePlannerText(x)+'</li>').join('')+'</ul><h4>Ideas and their journey</h4><ul>'+ideas.map(i=>'<li>'+escapePlannerText(i.text)+' ,  '+escapePlannerText(i.stage||'Captured')+'</li>').join('')+'</ul></div>';
  host.innerHTML=html;
 }
 function withinSevenDays(value){if(!value)return false;const d=new Date(value);return !isNaN(d)&&d.getTime()>=Date.now()-7*86400000;}
@@ -1669,7 +1777,7 @@ renderReflection();
               if (timeVal && timeVal !== "Anytime") {
                 const clash = dayItems.find(x => x.time === timeVal);
                 if (clash) {
-                  blockedMsg = `Time slot ${timeVal} on ${dayVal} already holds "${clash.name || clash.title || "a step"}". One gentle thing at a time—pick another open time.`;
+                  blockedMsg = `Time slot ${timeVal} on ${dayVal} already holds "${clash.name || clash.title || "a step"}". One gentle thing at a time, pick another open time.`;
                   continue;
                 }
               }
@@ -1776,7 +1884,7 @@ renderReflection();
       insight += `You have left more steps open or skipped on <strong>${topOpen.name}</strong> (${topOpen.open} open) than on your other projects. That is a gentle signal to break ${topOpen.name} into smaller two minute steps or give it a guilt free pause. `;
     }
     if (!ceoStat || ceoStat.done === 0) {
-      insight += `Your <strong>${names[4]}</strong> slot has been quiet lately—consider booking one gentle strategy block this week.`;
+      insight += `Your <strong>${names[4]}</strong> slot has been quiet lately, consider booking one gentle strategy block this week.`;
     }
 
     let box = document.getElementById("projectTrendsBox");
@@ -1819,5 +1927,121 @@ renderReflection();
 </script>
 
 
+
+<div id="rythemGentleToast" style="display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));background:#26334a;color:#ffffff;border-radius:20px;padding:16px 18px;box-shadow:0 16px 36px rgba(38,51,74,.28);z-index:9999">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span id="toastBadge" style="font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ed9a52">Daily Whisper</span>
+    <button type="button" onclick="floatAwayToast()" style="background:rgba(255,255,255,.15);border:none;color:#ffffff;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;cursor:pointer">Float Away ↗</button>
+  </div>
+  <p id="toastBody" style="margin:0 0 10px;font-size:.95rem;line-height:1.55;color:#f6efe3"></p>
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:#c7cfdd">
+    <span id="toastTzLabel"></span>
+    <button type="button" onclick="enableGentleNotifications()" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:4px 10px;font-size:.74rem;cursor:pointer">2x Daily Alerts</button>
+  </div>
+</div>
+<script>
+(function() {
+  const SPARKS = [
+    "Write down one tiny idea you would love to test in 15 minutes this week.",
+    "Notice one repeated question people ask you, could that become a simple 1-page guide?",
+    "Pick one task on your list and shrink it until it takes less than 5 minutes."
+  ];
+  const CHECKINS = [
+    "What would make the next two hours feel 10% kinder on your nervous system?",
+    "How is your energy right now, high, steady, or needing a gentle pace?",
+    "What is one small thing you have already handled today that deserves quiet credit?"
+  ];
+  const NUDGES = [
+    { type: "Daily Whisper · Affirmation", text: "You are allowed to grow in ways that cannot be measured." },
+    { type: "Gentle Spark Action", text: "Spark idea: Jot down one small creative experiment on your Post-it pad, no pressure to finish it today." },
+    { type: "Gentle Check In", text: "Pause for one breath: How is your energy feeling right now, and what can safely wait until tomorrow?" }
+  ];
+
+  let toastTimer = null;
+
+  window.floatAwayToast = function() {
+    const toast = document.getElementById("rythemGentleToast");
+    if (!toast || toast.style.display === "none") return;
+    if (toastTimer) clearTimeout(toastTimer);
+    toast.style.animation = "rythemFloatOut 0.65s ease forwards";
+    setTimeout(() => { toast.style.display = "none"; }, 650);
+  };
+
+  window.nextSparkAndCheckin = function() {
+    const sp = document.getElementById("sparkPromptText");
+    const cq = document.getElementById("checkinQuestionText");
+    if (sp) sp.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
+    if (cq) cq.textContent = CHECKINS[Math.floor(Math.random() * CHECKINS.length)];
+  };
+
+  window.saveSparkToWishList = function() {
+    const txt = document.getElementById("sparkPromptText")?.textContent || "";
+    if (!txt) return;
+    const wishes = JSON.parse(localStorage.getItem("rythemWishes") || "[]");
+    wishes.unshift({ text: "✨ Spark: " + txt, date: new Date().toLocaleDateString() });
+    localStorage.setItem("rythemWishes", JSON.stringify(wishes));
+    alert("Saved to your Ideas / Wish List ✨");
+  };
+
+  window.saveQuickCheckin = function() {
+    const inp = document.getElementById("checkinQuickReply");
+    const ans = inp ? inp.value.trim() : "";
+    if (!ans) return;
+    const q = document.getElementById("checkinQuestionText")?.textContent || "Check In";
+    const refs = JSON.parse(localStorage.getItem("rythemReflections") || "[]");
+    refs.unshift({ text: q + " ,  " + ans, date: new Date().toLocaleDateString() });
+    localStorage.setItem("rythemReflections", JSON.stringify(refs));
+    inp.value = "";
+    alert("Saved quietly to your Reflection vault.");
+  };
+
+  window.enableGentleNotifications = function() {
+    if ("Notification" in window) {
+      Notification.requestPermission().then(p => {
+        if (p === "granted") alert("Gentle 10:30 AM & 6:00 PM local nudges enabled.");
+      });
+    }
+  };
+
+  function showGentleToast(nudge) {
+    const toast = document.getElementById("rythemGentleToast");
+    if (!toast) return;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Time";
+    document.getElementById("toastBadge").textContent = nudge.type;
+    document.getElementById("toastBody").textContent = nudge.text;
+    document.getElementById("toastTzLabel").textContent = "Synced to " + tz;
+    toast.style.animation = "rythemFloatIn 0.55s ease forwards";
+    toast.style.display = "block";
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification(nudge.type, { body: nudge.text }); } catch(e) {}
+    }
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(window.floatAwayToast, 12000);
+  }
+
+  function checkTwiceDailyWindow() {
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const todayKey = now.toISOString().slice(0, 10);
+    // Late morning window: 10:00 - 12:30 (600 - 750 mins)
+    // Early evening window: 17:30 - 19:30 (1050 - 1170 mins)
+    let slot = null;
+    if (mins >= 600 && mins <= 750) slot = "morning";
+    else if (mins >= 1050 && mins <= 1170) slot = "evening";
+
+    if (slot) {
+      const storageFlag = "rythemNudge_" + todayKey + "_" + slot;
+      if (!localStorage.getItem(storageFlag)) {
+        localStorage.setItem(storageFlag, "1");
+        const pick = NUDGES[(now.getDate() + (slot === "evening" ? 1 : 0)) % NUDGES.length];
+        showGentleToast(pick);
+      }
+    }
+  }
+
+  setTimeout(checkTwiceDailyWindow, 1500);
+  setInterval(checkTwiceDailyWindow, 60000);
+})();
+</script>
 </body>
 </html>
