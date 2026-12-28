@@ -1,7 +1,7 @@
 {
   "name": "Rythemhub App",
   "short_name": "Rythem",
-  "description": "A calm daily micro step planner and Post it sanctuary for neurodivergent minds.",
+  "description": "A calm daily micro step planner, coloured Post it pad, and zero shame flow timer for neurodivergent minds.",
   "start_url": "/",
   "scope": "/",
   "id": "/",
