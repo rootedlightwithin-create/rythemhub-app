@@ -2,6 +2,8 @@
   "name": "Rythemhub App",
   "short_name": "Rythem",
   "description": "A calm daily micro step planner, coloured Post it pad, and zero shame flow timer for neurodivergent minds.",
+  "lang": "en-GB",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "id": "/",
@@ -38,6 +40,46 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Open My Post-it Pad",
+      "short_name": "Post-it",
+      "url": "/?tab=postits",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [],
+  "widgets": [
+    {
+      "name": "Rythem Post-it",
+      "short_name": "Post-it",
+      "description": "Keep your current Post-it reminder right on your home screen.",
+      "tag": "rythem-postit",
+      "ms_ac_template": "widgets/postit.json",
+      "data": "widgets/postit-data.json",
+      "type": "application/json",
+      "screenshots": [
+        {
+          "src": "/icon-512.png",
+          "sizes": "512x512",
+          "label": "Rythem Post-it Note"
+        }
+      ],
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ],
+      "auth": false,
+      "update": 900
     }
   ]
 }
